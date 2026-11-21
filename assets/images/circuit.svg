@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="0 0 560 500" fill="none">
+<defs><linearGradient id="board" x1="135" y1="100" x2="430" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#1b2e3c"/><stop offset="1" stop-color="#101b25"/></linearGradient><linearGradient id="chip" x1="220" y1="180" x2="330" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#273f50"/><stop offset="1" stop-color="#101d28"/></linearGradient><linearGradient id="trace"><stop stop-color="#70d9ed" stop-opacity=".1"/><stop offset=".55" stop-color="#70d9ed"/><stop offset="1" stop-color="#70d9ed" stop-opacity=".15"/></linearGradient></defs>
+<g transform="translate(280 245) rotate(-26) skewX(8) translate(-280 -245)">
+<rect x="124" y="109" width="314" height="314" rx="18" fill="#080e14" stroke="#263a48"/>
+<rect x="124" y="98" width="314" height="314" rx="18" fill="url(#board)" stroke="#3d5e70"/>
+<g stroke="#315063" stroke-width="1.5"><path d="M145 156h66l26 26v33m-92-41h44l30 30v25m-74-90h85l25 25v47M417 155h-56l-34 34v26m90-42h-35l-35 35v21m70-91h-80l-27 27v50M145 352h65l25-25v-35m-90 43h41l31-31v-26m-72 92h85l25-25v-53M418 352h-58l-34-34v-26m92 42h-36l-37-37v-19m73 92h-83l-26-26v-52M163 118v21m235-21v20m-235 232v22m236-22v22"/></g>
+<g fill="#233d4a" stroke="#476c7a"><circle cx="146" cy="120" r="6"/><circle cx="416" cy="120" r="6"/><circle cx="146" cy="390" r="6"/><circle cx="416" cy="390" r="6"/></g>
+<g stroke="#7f9baa" stroke-width="5"><path d="M234 205v-17m16 17v-17m16 17v-17m16 17v-17m16 17v-17m16 17v-17m-80 119v17m16-17v17m16-17v17m16-17v17m16-17v17m16-17v17M222 216h-17m17 16h-17m17 16h-17m17 16h-17m17 16h-17m17 16h-17m119-80h17m-17 16h17m-17 16h17m-17 16h17m-17 16h17m-17 16h17"/></g>
+<rect x="218" y="202" width="116" height="110" rx="7" fill="#080f17" stroke="#426477"/>
+<rect x="218" y="194" width="116" height="110" rx="7" fill="url(#chip)" stroke="#638e9f"/>
+<path d="M230 217v-11h11" stroke="#70d9ed" stroke-width="2"/>
+<text x="276" y="252" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="28" fill="#d1e6ec">jfp.</text>
+<text x="276" y="277" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="2" fill="#8eb8c6">ENGINEERING</text>
+<g stroke="#70d9ed" stroke-width="2"><path d="M145 156h66l26 26v6M417 173h-35l-35 35v24M145 335h41l31-31v-24M418 370h-83l-26-26v-20"/></g>
+<g fill="#70d9ed"><circle cx="145" cy="156" r="3"/><circle cx="417" cy="173" r="3"/><circle cx="145" cy="335" r="3"/><circle cx="418" cy="370" r="3"/></g>
+<g fill="#1a2b36" stroke="#4e7181"><rect x="264" y="131" width="27" height="16" rx="2"/><rect x="348" y="251" width="37" height="18" rx="2"/><rect x="165" y="239" width="23" height="34" rx="2"/><rect x="266" y="354" width="20" height="26" rx="2"/></g>
+<path d="M268 136h19m-19 6h19m66 114h28m-28 8h28m-211-19v22m11-22v22m90 91v18m10-18v18" stroke="#7893a1" stroke-width="2"/>
+</g>
+<g stroke="#385363"><path d="M161 148 100 92H40m351 69 62-59h62M352 378l67 62h89"/><circle cx="161" cy="148" r="3" fill="#70d9ed"/><circle cx="391" cy="161" r="3" fill="#70d9ed"/><circle cx="352" cy="378" r="3" fill="#70d9ed"/></g>
+<g fill="#99b4c1" font-family="monospace" font-size="12" letter-spacing="2"><text x="40" y="81">SENSE</text><text x="447" y="91">PROCESS</text><text x="431" y="460">CONNECT</text></g>
+</svg>

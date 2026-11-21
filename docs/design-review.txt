@@ -1,0 +1,43 @@
+PORTFOLIO REDESIGN — AUDIT AND DIRECTION
+Reviewed: 21 November 2026
+Source: https://github.com/juanfrapm/juanfrapm.github.io
+Baseline commit: ca68dd42966603d6998102ef6ef1eb24555ba811
+
+OBSERVATIONS
+1. The first view is a biography inside a heavy panel. Projects are hidden behind a separate tab.
+2. The muted green backgrounds, pastel green/red accents, large shadows, and repeated rounded panels weaken hierarchy.
+3. Project diagrams are cropped into small thumbnails. Nine projects have no useful category controls (only All).
+4. Typography is uniformly small; biography, credentials, and work have similar visual emphasis. Contact is collapsed at narrow widths.
+5. The reused testimonial modal has unrelated initial text/alt labels, no native dialog semantics, and no Escape handling or managed focus.
+6. Unused template assets/code, misleading web-design categories, and generic alt text remain.
+7. The degree has an expired expected date (April 2026). User confirmed completion during this redesign.
+
+DESIGN ALTERNATIVES
+A. Light editorial: highly readable and formal, but less distinctive for the requested technological character.
+B. Neon/cyberpunk: visually energetic, but a poor fit for clear diagrams and a professional engineering portfolio.
+C. Restrained engineering lab (selected): graphite and cool white, cyan accent, large sans-serif headings, monospace labels, fine rules, authentic project imagery.
+
+IMPLEMENTATION DIRECTION
+- A continuous page: introduction, selected work, expertise, background, and contact.
+- Give the engineer and practical work a clear first-view identity.
+- Feature OptiShop, retain all nine original projects and descriptions, add meaningful discipline filters.
+- Present technical drawings with object-fit: contain and native accessible detail dialogs.
+- Use the existing portrait and original diagrams; no fabricated accomplishments, statistics, or project photographs.
+- Update the completed Electronics Engineering qualification using the user's confirmation, without inventing a completion date.
+- Keep the static HTML/CSS/JavaScript architecture for GitHub Pages compatibility.
+- Support keyboard use, visible focus, reduced motion, and small screens.
+
+WEB INSPIRATION (researched after the audit and direction, before implementation)
+https://brittanychiang.com/ — concise identity, legible experience, project evidence, restrained accents.
+https://linear.app/ — careful typography, dark neutral surfaces, subtle separators, disciplined spacing.
+https://www.arduino.cc/pro/ — hardware-led storytelling, technical visual material, clear application categories.
+Use design principles only; do not copy layouts, source code, or claims.
+
+VALIDATION
+- All five project filters returned the expected counts: 9, 4, 2, 2, 1.
+- All nine project dialogs opened, received focus, closed with Escape, and restored focus.
+- Mobile menu opened and closed on navigation.
+- Layout inspected at 320, 390, 768, 1024, and 1440 pixels; tablet decorative-glow overflow corrected.
+- All 14 referenced local assets and all nine original descriptions verified.
+- No browser JavaScript errors observed; JavaScript syntax and Git whitespace checks passed.
+
