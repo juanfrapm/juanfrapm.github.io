@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="540" viewBox="0 0 600 540" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E4E8E5"/><stop offset=".4" stop-color="#FAFBFA"/><stop offset="1" stop-color="#9BA9A1"/></linearGradient>
+    <linearGradient id="green-body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#28544D"/><stop offset="1" stop-color="#0F3D3A"/></linearGradient>
+    <linearGradient id="bordo-body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#87313A"/><stop offset="1" stop-color="#6C151E"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-60%" width="180%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F3D3A" flood-opacity=".13"/></filter>
+    <mask id="edge-fade"><rect width="600" height="540" fill="white"/><rect width="600" height="40" fill="url(#fade-top)"/><rect y="490" width="600" height="50" fill="url(#fade-bottom)"/></mask>
+    <linearGradient id="fade-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+    <linearGradient id="fade-bottom" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <g id="green-pad"><circle r="7" fill="#FAFAFA" stroke="#0F3D3A" stroke-width="3"/><circle r="2.3" fill="#DCE5DF"/></g>
+    <g id="bordo-pad"><circle r="7" fill="#FAFAFA" stroke="#6C151E" stroke-width="3"/><circle r="2.3" fill="#EBDCDF"/></g>
+    <g id="via"><circle r="4.5" fill="#FAFAFA" stroke="#C8D6CD" stroke-width="1.6"/><circle r="1.5" fill="#9AAFA1"/></g>
+    <g id="resistor-green" filter="url(#shadow)"><rect x="-22" y="-9" width="44" height="18" rx="2.5" fill="url(#metal)" stroke="#ACBDB2"/><rect x="-13" y="-9.5" width="26" height="19" rx="2" fill="url(#green-body)"/><path d="M-9-6H9" stroke="#63847A" stroke-width="1.5"/><path d="M-8 3H8" stroke="#426A5F"/></g>
+    <g id="resistor-bordo" filter="url(#shadow)"><rect x="-22" y="-9" width="44" height="18" rx="2.5" fill="url(#metal)" stroke="#B7BCB6"/><rect x="-13" y="-9.5" width="26" height="19" rx="2" fill="url(#bordo-body)"/><path d="M-9-6H9" stroke="#AC6970" stroke-width="1.5"/><path d="M-8 3H8" stroke="#8F4951"/></g>
+    <g id="capacitor" filter="url(#shadow)"><rect x="-15" y="-7" width="30" height="14" rx="2" fill="url(#metal)" stroke="#B9C6BC"/><rect x="-8" y="-7" width="16" height="14" rx="1.5" fill="#D2DCD5"/><path d="M-5-4H5" stroke="#EDF2EE" stroke-width="2"/></g>
+    <g id="small-ic" filter="url(#shadow)"><g fill="url(#metal)" stroke="#A2B6A8" stroke-width=".8"><rect x="-25" y="-16" width="50" height="5" rx="1"/><rect x="-25" y="-6" width="50" height="5" rx="1"/><rect x="-25" y="4" width="50" height="5" rx="1"/><rect x="-25" y="14" width="50" height="5" rx="1"/></g><rect x="-17" y="-23" width="34" height="49" rx="4" fill="url(#green-body)" stroke="#44685D"/><path d="M-12-18H12" stroke="#6B887D"/><circle cx="-9" cy="-11" r="2" fill="#91A69B"/></g>
+  </defs>
+  <g mask="url(#edge-fade)">
+    <!-- Quiet substrate routes give the composition depth without a solid board. -->
+    <g stroke="#E0E8E2" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M14 0v124l76 76v145l40 40v155M28 0v118l76 76v145l48 48v153M42 0v112l76 76v143l56 56v153M575 0v162l-60 60v114l45 45v159M588 0v168l-60 60v102l45 45v165M297 0v122l-32 32v69m-9 186v131M19 425h60l66 66v49M570 452h-58l-38 38v50"/>
+      <path d="M332 0v77l54 54v42M349 0v70l54 54v49M370 0v64l54 54v55M530 302h56M42 277h56M282 409h58l34 34v97M302 394h48l42 42v104"/>
+    </g>
+    <!-- Green trace bundle, with 45-degree routing and plated terminal pads. -->
+    <g stroke="#0F3D3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M72 0v115l64 64v94l58 58v209"/>
+      <path d="M87 0v109l64 64v94l58 58v215"/>
+      <path d="M102 0v103l64 64v94l58 58v221"/>
+      <path d="M117 0v97l64 64v94l58 58v227"/>
+      <path d="M132 0v91l64 64v94l58 58v73"/>
+      <path d="M147 0v85l64 64v94l58 58v51"/>
+      <path d="M162 0v79l64 64v94l58 58v29"/>
+      <path d="M177 0v73l64 64v94l58 58v12"/>
+    </g>
+    <g stroke="#0F3D3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M55 238h29l27 27v76l37 37v45M55 255h22l19 19v74l37 37v59M336 90v27l35 35h39M322 106v22l35 35h53M471 414v50l-35 35v41M487 414v57l-35 35v34"/>
+    </g>
+    <!-- Burgundy routes form a complementary, lighter second fanout. -->
+    <g stroke="#6C151E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M553 0v148l-72 72v125l-76 76v119"/>
+      <path d="M538 0v142l-72 72v125l-76 76v125"/>
+      <path d="M523 0v136l-72 72v125l-76 76v131"/>
+      <path d="M508 0v130l-72 72v125l-76 76v137"/>
+      <path d="M493 0v124l-72 72v125l-76 76v143"/>
+      <path d="M478 0v118l-72 72v125l-76 76v149"/>
+      <path d="M463 0v112l-72 72v125l-76 76v155"/>
+    </g>
+    <g stroke="#6C151E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M283 73v39l31 31v44M298 64v41l31 31v51M313 55v43l31 31v58M475 299h29l31-31v-52M475 315h35l41-41v-58M69 393v51l-25 25v71"/>
+    </g>
+    <g>
+      <use href="#green-pad" x="254" y="380"/><use href="#green-pad" x="269" y="352"/><use href="#green-pad" x="284" y="324"/><use href="#green-pad" x="299" y="301"/>
+      <use href="#green-pad" x="55" y="238"/><use href="#green-pad" x="55" y="255"/><use href="#green-pad" x="148" y="423"/><use href="#green-pad" x="133" y="444"/><use href="#green-pad" x="336" y="90"/><use href="#green-pad" x="322" y="106"/>
+      <use href="#bordo-pad" x="283" y="73"/><use href="#bordo-pad" x="298" y="64"/><use href="#bordo-pad" x="313" y="55"/><use href="#bordo-pad" x="535" y="216"/><use href="#bordo-pad" x="551" y="216"/><use href="#bordo-pad" x="69" y="393"/>
+    </g>
+    <!-- Small discrete components rather than a central branded processor. -->
+    <use href="#resistor-green" x="64" y="182" transform="rotate(90 64 182)"/>
+    <use href="#resistor-green" x="91" y="182" transform="rotate(90 91 182)"/>
+    <use href="#capacitor" x="50" y="319" transform="rotate(90 50 319)"/>
+    <use href="#capacitor" x="75" y="319" transform="rotate(90 75 319)"/>
+    <use href="#small-ic" x="329" y="217"/>
+    <use href="#resistor-bordo" x="295" y="260"/>
+    <use href="#capacitor" x="345" y="265"/>
+    <use href="#resistor-green" x="435" y="151"/>
+    <use href="#capacitor" x="430" y="117"/>
+    <use href="#resistor-bordo" x="527" y="357"/>
+    <use href="#resistor-bordo" x="527" y="385"/>
+    <use href="#capacitor" x="539" y="426"/>
+    <use href="#resistor-green" x="120" y="491"/>
+    <use href="#capacitor" x="281" y="447" transform="rotate(90 281 447)"/>
+    <use href="#capacitor" x="263" y="447" transform="rotate(90 263 447)"/>
+    <use href="#small-ic" x="475" y="464" transform="rotate(90 475 464)"/>
+    <g><use href="#via" x="42" y="81"/><use href="#via" x="258" y="38"/><use href="#via" x="372" y="77"/><use href="#via" x="571" y="186"/><use href="#via" x="362" y="297"/><use href="#via" x="524" y="480"/><use href="#via" x="80" y="476"/><use href="#via" x="174" y="418"/><use href="#via" x="293" y="404"/></g>
+  </g>
+</svg>

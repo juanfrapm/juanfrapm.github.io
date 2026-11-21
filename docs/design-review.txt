@@ -41,3 +41,13 @@ VALIDATION
 - All 14 referenced local assets and all nine original descriptions verified.
 - No browser JavaScript errors observed; JavaScript syntax and Git whitespace checks passed.
 
+
+VISUAL REVISION 2 — USER REFERENCES
+The original information architecture was approved and retained.
+The user supplied light/minimal site references (pag1.jpeg and pag2.jpeg), PCB references (inspo.jpg and inspo2.jpg), and exact palette swatches (paleta.png).
+Current direction supersedes the original graphite/cyan treatment:
+- Main background: #FAFAFA, white surfaces, pale neutral/green-tinted section backgrounds.
+- Burgundy accent: #6C151E. Green accent: #0F3D3A.
+- Replaced the branded processor with original SVG artwork showing trace bundles, plated terminals, vias, resistors, capacitors, and small SMD packages.
+- Preserved section order, all nine project descriptions, navigation, filters, dialogs, and contact links.
+- Updated the favicon, interaction states, tags, dialogs, and mobile navigation to the same light palette.
