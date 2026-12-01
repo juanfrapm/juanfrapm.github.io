@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title>Digital Counter — Juan Francisco Pirez</title>
+  <meta name="description" content="Personal project: a daily event counter with my own schematic and two-layer PCB in KiCad, C firmware and a 3D-printable enclosure. In development.">
+  <link rel="canonical" href="https://juanfrapm.github.io/digital-counter/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Digital Counter — PCB, firmware and enclosure">
+  <meta property="og:description" content="Personal project: schematic, two-layer PCB, firmware and enclosure for a daily event counter.">
+  <meta property="og:url" content="https://juanfrapm.github.io/digital-counter/">
+  <meta property="og:image" content="https://juanfrapm.github.io/assets/images/counter/pcb-iso-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <link rel="stylesheet" href="counter.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../" aria-label="Juan Francisco Pirez, portfolio"><span class="brand-mark">jfp<span>.</span></span><span class="brand-label">Electronics<br>Engineer</span></a>
+  <nav class="case-nav" aria-label="Project sections"><a href="../#projects">All work</a><a href="#pcb">PCB</a><a href="#enclosure">Enclosure</a><a href="#status">Status</a></nav>
+</div></header>
+<main id="main">
+  <section class="case-hero container" aria-labelledby="case-title">
+    <div class="case-topline"><p class="eyebrow">Personal project · Embedded hardware</p><span class="status-label">In development</span></div>
+    <div class="case-intro compact"><div><h1 id="case-title">Digital Counter</h1></div>
+      <div class="intro-note"><p>A counter for a dry-contact input that keeps a daily history and shows it on a 16 × 2 LCD. I designed the circuit, the PCB, the firmware and the enclosure.</p></div>
+    </div>
+    <figure class="hero-render pcb-hero"><img src="../assets/images/counter/pcb-iso-1600.webp" srcset="../assets/images/counter/pcb-iso-800.webp 800w, ../assets/images/counter/pcb-iso-1600.webp 1600w" sizes="(max-width:1200px) 94vw, 1200px" width="2384" height="1768" alt="3D view of the two-layer PCB with the microcontroller, FRAM, real-time clock, backup cell, hold-up capacitor and screw terminals" fetchpriority="high"><figcaption><span>Main PCB, 120 × 90 mm, two layers</span><span>KiCad 3D render of the current board</span></figcaption></figure>
+    <dl class="project-facts"><div><dt>My work</dt><dd>Schematic, PCB, firmware, enclosure</dd></div><div><dt>Tools</dt><dd>KiCad 10 · C · FreeCAD · Blender</dd></div><div><dt>MCU</dt><dd>ATtiny1616</dd></div><div><dt>Stage</dt><dd>Board ready to order, not yet built</dd></div></dl>
+  </section>
+
+  <section class="case-section container" id="pcb" aria-labelledby="pcb-title">
+    <div class="section-kicker"><span>PCB DESIGN</span><span>Schematic to layout in KiCad</span></div>
+    <div class="editorial"><h2 id="pcb-title">The board</h2><div>
+      <p>The schematic has five sheets: power, contact input, clock and memory, display and buttons, and the microcontroller. Counts are stored in FRAM. When the 12 V supply drops, a supervisor flags the microcontroller and a 2200 µF capacitor keeps the board alive long enough to finish the write.</p>
+      <p>I placed the components around the enclosure constraints and routed the board in two layers. Freerouting did the first pass; I then set the trace widths per net class, added GND stitching vias and adjusted the design rules to JLCPCB's assembly capabilities.</p>
+    </div></div>
+    <div class="pcb-pair">
+      <figure><img src="../assets/images/counter/pcb-top-1600.webp" srcset="../assets/images/counter/pcb-top-800.webp 800w, ../assets/images/counter/pcb-top-1600.webp 1600w" sizes="(max-width:760px) 94vw, 50vw" width="2384" height="1768" loading="lazy" decoding="async" alt="Top view of the PCB with component designators"><figcaption>Top side. The two front buttons (SW1, SW2) and the LCD connector (J4) sit where the enclosure needs them.</figcaption></figure>
+      <figure><img class="copper" src="../assets/images/counter/pcb-copper.svg" width="1200" height="900" loading="lazy" decoding="async" alt="PCB routing with the top layer in red and the bottom layer in blue, ground pours hidden"><figcaption>Routing: top layer in red, bottom layer in blue. Ground pours hidden so the traces are visible.</figcaption></figure>
+    </div>
+    <dl class="spec-list pcb-specs"><div><dt>Microcontroller</dt><dd>ATtiny1616</dd></div><div><dt>Storage</dt><dd>FM24C64B FRAM</dd></div><div><dt>Clock</dt><dd>MCP7940N, 32.768 kHz crystal, CR2032 backup</dd></div><div><dt>Power</dt><dd>12 V DC in, MCP1799 regulator, TPS3808 supervisor</dd></div><div><dt>Checks</dt><dd>ERC and DRC clean, netlist compared against 42 expected nets</dd></div><div><dt>Routing</dt><dd>0.25 mm signal, 0.5 mm power, 131 vias</dd></div></dl>
+  </section>
+
+  <section class="case-section container" aria-labelledby="fw-title">
+    <div class="section-kicker"><span>FIRMWARE</span><span>Partial</span></div>
+    <div class="editorial"><h2 id="fw-title">Firmware</h2><div>
+      <p>A C library with the counting, storage and calendar logic. It is tested on the PC and the same sources compile for the AVR. A count is only confirmed after it has been written, and storage uses two banks with a CRC so a cut-off write can be recovered.</p>
+      <p>Still missing: the LCD and ADC drivers, the clock task and the main loop.</p>
+    </div></div>
+  </section>
+
+  <section class="case-section container" id="enclosure" aria-labelledby="enc-title">
+    <div class="section-kicker"><span>ENCLOSURE</span><span>FreeCAD, 3D-printable</span></div>
+    <div class="editorial"><h2 id="enc-title">The enclosure</h2><div>
+      <p>The box mounts through a cabinet door and is sized around the PCB: 1 mm of clearance at the sides and a 134 × 105.5 mm front. The board is fixed to the rear cover, so wiring is done from behind with the door open. The CAD is generated by a script and checked for interference against the exported PCB.</p>
+    </div></div>
+    <div class="pcb-pair">
+      <figure><img src="../assets/images/counter/02_frente-1600.webp" srcset="../assets/images/counter/02_frente-800.webp 800w, ../assets/images/counter/02_frente-1600.webp 1600w" sizes="(max-width:760px) 94vw, 50vw" width="2400" height="2000" loading="lazy" decoding="async" alt="Front view of the enclosure with the LCD and two buttons"><figcaption>Front panel. Display data is illustrative.</figcaption></figure>
+      <figure><img src="../assets/images/counter/05_despiece-1600.webp" srcset="../assets/images/counter/05_despiece-800.webp 800w, ../assets/images/counter/05_despiece-1600.webp 1600w" sizes="(max-width:760px) 94vw, 50vw" width="2400" height="2000" loading="lazy" decoding="async" alt="Exploded view: front housing, PCB and rear cover"><figcaption>Exploded view from the same CAD model.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="status-section" id="status" aria-labelledby="status-title"><div class="container"><p class="eyebrow">STATUS</p><h2 id="status-title" class="status-title">Where it stands</h2><div class="status-table" role="table" aria-label="Project status"><div role="row"><h3 role="rowheader">Done</h3><p role="cell">Schematic, routed PCB and order files; enclosure CAD; firmware core with host tests.</p></div><div role="row"><h3 role="rowheader">Next</h3><p role="cell">Order and assemble the board, finish the firmware, print the enclosure and test fit, buttons and power loss on real hardware.</p></div></div></div></section>
+</main><footer class="case-footer container"><span>Digital Counter</span><span>December 2026</span></footer>
+</body></html>
