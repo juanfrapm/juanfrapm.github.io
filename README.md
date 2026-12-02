@@ -8,6 +8,7 @@ Static HTML, CSS, and JavaScript, compatible with GitHub Pages. No package insta
 - `assets/css/portfolio.css`: responsive light design with burgundy (#6C151E) and green (#0F3D3A) accents, typography, and reduced-motion support.
 - `assets/js/portfolio.js`: project filters, mobile navigation, and dialog interactions.
 - `assets/js/i18n.js`: English/Spanish switch. English stays in the HTML; elements marked with `data-i18n="key"` (content) or `data-i18n-attr="alt:key"` (attributes) take their Spanish text from the `ES` object in this file. When you add or change text, update both.
+- Cache: GitHub Pages lets browsers keep CSS, JS and images for 10 minutes. The HTML loads them with `?v=YYYYMMDD`; change that number in both HTML pages whenever you edit those files, so visitors get the new copy straight away.
 - `assets/images/`: original portfolio diagrams and portrait, plus a custom PCB trace and SMD illustration and favicon.
 - `docs/design-review.txt`: redesign audit, alternatives, references, and validation notes.
 
