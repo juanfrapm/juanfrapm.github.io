@@ -151,8 +151,11 @@ ul {
   letter-spacing:-.08em
 }
 
-.brand-mark span {
-  color:var(--bordo)
+.brand-mark .logo {
+  display:block;
+  height:1em;
+  width:auto;
+  color:var(--text)
 }
 
 .brand-label {
@@ -193,6 +196,41 @@ ul {
 
 .menu-toggle {
   display:none
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:34px
+}
+
+.lang-switch {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 12px;
+  border:1px solid #C6CFCA;
+  border-radius:5px;
+  background:transparent;
+  color:var(--muted);
+  font:500 .75rem/1 var(--mono);
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:border-color .18s
+}
+
+.lang-switch:hover {
+  border-color:var(--accent)
+}
+
+.lang-switch .lang-sep {
+  color:#C6CFCA
+}
+
+html[lang="en"] .lang-switch [data-lang="en"],
+html[lang="es"] .lang-switch [data-lang="es"] {
+  color:var(--bordo);
+  font-weight:600
 }
 
 .hero {
@@ -1059,6 +1097,9 @@ ul {
     gap:22px;
     font-size:.875rem
   }
+  .header-actions {
+    gap:22px
+  }
   .main-nav .nav-contact {
     padding:7px 13px
   }
@@ -1223,8 +1264,17 @@ ul {
     background:transparent;
     font-size:.875rem
   }
-  .menu-toggle span {
+  .menu-toggle .menu-icon {
     font:1.3rem/1 var(--mono)
+  }
+  .header-actions {
+    gap:10px
+  }
+  .lang-switch {
+    min-height:42px
+  }
+  .main-nav ~ .lang-switch {
+    order:-1
   }
   .main-nav {
     display:none;

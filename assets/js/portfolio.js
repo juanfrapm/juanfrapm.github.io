@@ -5,7 +5,7 @@ const navigation = document.querySelector('.main-nav');
 const setMenu = open => {
   menuToggle.setAttribute('aria-expanded', String(open));
   navigation.classList.toggle('is-open', open);
-  menuToggle.querySelector('span').textContent = open ? '−' : '+';
+  menuToggle.querySelector('.menu-icon').textContent = open ? '−' : '+';
 };
 menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
 navigation.addEventListener('click', event => {
@@ -27,18 +27,26 @@ window.matchMedia('(min-width: 541px)').addEventListener('change', event => {
 const filters = document.querySelector('.filters');
 const cards = [...document.querySelectorAll('.project-card')];
 const projectCount = document.querySelector('.project-count');
+let visible = cards.length;
+const renderCount = () => {
+  const spanish = document.documentElement.lang === 'es';
+  const word = spanish ? (visible === 1 ? 'proyecto' : 'proyectos') : (visible === 1 ? 'project' : 'projects');
+  projectCount.textContent = `${visible} ${word}`;
+};
+document.addEventListener('langchange', renderCount);
+renderCount();
 filters.hidden = false;
 filters.addEventListener('click', event => {
   const button = event.target.closest('[data-filter]');
   if (!button) return;
   const filter = button.dataset.filter;
   filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  let visible = 0;
+  visible = 0;
   cards.forEach(card => {
     card.hidden = filter !== 'all' && card.dataset.category !== filter;
     if (!card.hidden) visible++;
   });
-  projectCount.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+  renderCount();
 });
 
 const openers = new WeakMap();
