@@ -1,0 +1,106 @@
+/* SOCPA project page. Builds on portfolio.css and the shared case layout in digital-counter/counter.css. */
+:root{--water:#3A7CA5;--s3:#00897B;--s6:#D07A2A}
+.case-intro.compact h1{font-size:clamp(3.4rem,8vw,6.5rem);margin-top:.6rem}
+.model-label{display:block;max-width:420px;line-height:1.6}
+.editorial p+p,.sp-chosen p+p{margin-top:1rem}
+
+/* Figures and SVG diagrams */
+.sp-figure{margin:0}
+.sp-svg{display:block;width:100%;height:auto;font-family:var(--font)}
+.sp-svg text{fill:var(--text)}
+.sp-svg .t-label{font-size:17px;font-weight:700}
+.sp-svg .t-small{font-size:14px;fill:var(--muted)}
+.sp-svg .t-mono{font:600 14px var(--mono)}
+.sp-svg .t-mono-s{font:13px var(--mono);fill:var(--muted)}
+.sp-svg .t-kicker{font:500 13px var(--mono);letter-spacing:.06em;fill:var(--green)}
+.sp-svg .t-big{font-size:30px;font-weight:800}
+.sp-svg .t-math{font:italic 600 19px Georgia,'Times New Roman',serif}
+.sp-svg .sub{font-size:13px}
+.sp-svg .t-water{fill:var(--water)}
+.sp-svg .t-green{fill:var(--green)}
+.sp-svg .t-bordo{fill:var(--bordo)}
+.sp-svg .t-white,.sp-svg .box-dark .t-mono-s{fill:#fff}
+.sp-svg .box rect{fill:#fff;stroke:#9DB0A8;stroke-width:1.5}
+.sp-svg .box-dark rect{fill:var(--green);stroke:none}
+.sp-svg .box-water rect{fill:#EAF2F7;stroke:var(--water)}
+.sp-hero{background:#F4F6F4;border-radius:5px;overflow:hidden}
+.sp-hero figcaption,.sp-panel figcaption{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;background:#EFF2EF}
+.sp-panel{margin-top:2.5rem;background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sp-panel .sp-svg{padding:1.5rem 1.5rem .5rem;box-sizing:border-box}
+.sp-shot{margin-top:2.5rem}
+.sp-shot img{border-radius:4px;border:1px solid var(--line);background:#fff}
+.sp-shot.dark img{background:#121a1a;border-color:#121a1a}
+
+/* Problem */
+.sp-stats{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.sp-stats li{border-top:2px solid var(--green);padding-top:1rem}
+.sp-stats strong{display:block;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1.1}
+.sp-stats span{display:block;color:var(--muted);font-size:.92rem;margin-top:.4rem}
+.sp-goals{margin-top:3.5rem;background:#EDF2EF;border-radius:4px;padding:2rem 2.5rem}
+.sp-goals h3{margin:0 0 1.2rem;font-size:1.2rem;letter-spacing:-.02em}
+.sp-goals ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:g}
+.sp-goals li{counter-increment:g}
+.sp-goals li::before{content:"0" counter(g);display:block;font:.75rem var(--mono);color:var(--green);margin-bottom:.4rem}
+.sp-goals b{display:block;margin-bottom:.3rem}
+.sp-goals span{color:var(--muted);font-size:.92rem}
+
+/* Model */
+.sp-model{max-width:680px;margin:2.5rem auto 0}
+.sp-facts{grid-template-columns:repeat(2,1fr)}
+.sp-model .sp-figure{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1.5rem}
+
+/* Control */
+.sp-steps{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.sp-steps li{border-top:2px solid var(--green);padding-top:1rem}
+.sp-steps span{font:.75rem var(--mono);color:var(--green)}
+.sp-steps b{display:block;font-size:1.15rem;margin:.3rem 0}
+.sp-steps p{margin:0;color:var(--muted);font-size:.95rem}
+.sp-h3{font-size:clamp(1.35rem,2vw,1.7rem);letter-spacing:-.03em;margin:4rem 0 .6rem}
+.sp-lead{color:var(--muted);max-width:760px;margin:0 0 1.8rem}
+
+/* Simulations */
+.sp-funnel{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.sp-funnel li{position:relative;background:#EDF2EF;padding:1.6rem 1.6rem 1.6rem 2.2rem;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+.sp-funnel li:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:1.6rem}
+.sp-funnel li:nth-child(2){background:#DCE7E1}.sp-funnel li:nth-child(3){background:#C9DAD1}.sp-funnel li:nth-child(4){background:var(--green);color:#fff}
+.sp-funnel strong{display:block;font-size:2rem;letter-spacing:-.04em}
+.sp-funnel span{display:block;font-size:.88rem;opacity:.85;margin-top:.2rem;padding-right:.8rem}
+
+.sp-results{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.sp-kpi{background:var(--green);color:#fff;border-radius:5px;padding:1.6rem}
+.sp-kpi strong{display:block;font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.05em;line-height:1}
+.sp-kpi span{display:block;margin-top:.7rem;font-size:.93rem;color:#D3E0DA}
+
+.sp-budget{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.8rem}
+.sp-budget .track{position:relative;height:22px;background:#EDF2EF;border-radius:4px;overflow:hidden}
+.sp-budget .fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 1%);border-radius:0 4px 4px 0}
+.sp-budget .worst{background:var(--s6)}.sp-budget .avg{background:var(--s3);box-shadow:2px 0 0 #fff}
+.sp-budget .scale{display:flex;justify-content:space-between;font:.78rem var(--mono);color:var(--muted);margin-top:.5rem}
+.sp-budget-legend .k{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:-.4rem}
+.sp-budget-legend{list-style:none;padding:0;margin:1rem 0 0;display:flex;gap:2rem;flex-wrap:wrap;font-size:.92rem}
+.sp-budget-legend li{display:flex;align-items:center;gap:.9rem}
+.kavg{background:var(--s3)}.kworst{background:var(--s6)}
+
+.sp-chosen{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;margin-top:1rem;align-items:start}
+.sp-chosen p{color:var(--muted)}
+.sp-plots{display:grid;gap:1rem;margin-top:4rem}
+.sp-plots img{border:1px solid var(--line);border-radius:4px;background:#fff}
+
+@media(max-width:900px){
+  .sp-stats,.sp-goals ol{grid-template-columns:repeat(2,1fr)}
+  .sp-chosen{grid-template-columns:1fr;gap:2rem}
+  .sp-funnel{grid-template-columns:1fr 1fr;gap:4px}
+  .sp-funnel li,.sp-funnel li:first-child{clip-path:none;padding:1.4rem;border-radius:4px}
+  .sp-plots{margin-top:0}
+}
+@media(max-width:640px){
+  .sp-hero figcaption,.sp-panel figcaption{display:block;font-size:.7rem;padding:.8rem 1rem}
+  .sp-hero figcaption span{display:block}
+  .sp-panel .sp-svg{padding:.6rem}
+  .sp-hero,.sp-panel{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sp-hero .sp-svg,.sp-panel .sp-svg{min-width:720px}
+  .sp-hero figcaption,.sp-panel figcaption{position:sticky;left:0;max-width:calc(100vw - 2rem);box-sizing:border-box}
+  .sp-steps,.sp-results{grid-template-columns:1fr;gap:1rem}
+  .sp-goals{padding:1.5rem}
+  .sp-budget{padding:1.2rem}
+}
