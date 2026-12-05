@@ -26,7 +26,7 @@
 <header class="site-header"><div class="container header-inner">
   <a class="brand" href="../" aria-label="Juan Francisco Pirez, portfolio" data-i18n-attr="aria-label:dc.brandLabel"><span class="brand-mark"><svg class="logo" viewBox="0 0 100 79.49" aria-hidden="true" focusable="false"><path d="M50.000,0.000 L50.000,27.246 A33.392,27.246 0 0 1 16.608,0.000 Z M0.000,27.246 L49.823,27.246 A66.785,53.960 0 0 1 0.000,79.436 Z M100.000,52.246 L50.177,52.246 A66.785,53.960 0 0 1 100.000,0.055 Z M50.000,79.492 L50.000,52.246 A33.392,27.246 0 0 1 83.392,79.492 Z" fill="currentColor"/></svg></span><span class="brand-label" data-i18n="brand.label">Electronics<br>Engineer</span></a>
   <div class="header-actions">
-    <nav class="case-nav" aria-label="Project sections" data-i18n-attr="aria-label:dc.nav.label"><a href="../#projects" data-i18n="dc.nav.all">All work</a><a href="#control" data-i18n="sp.nav.control">Control</a><a href="#results" data-i18n="sp.nav.results">Results</a></nav>
+    <nav class="case-nav" aria-label="Project sections" data-i18n-attr="aria-label:dc.nav.label"><a href="../#projects" data-i18n="dc.nav.all">All work</a><a href="#problem" data-i18n="sp.nav.problem">Problem</a><a href="#solution" data-i18n="sp.nav.solution">Solution</a><a href="#results" data-i18n="sp.nav.results">Results</a></nav>
     <button class="lang-switch" type="button" aria-label="Ver en español" lang="es"><span data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang="es">ES</span></button>
   </div>
 </div></header>
@@ -36,7 +36,7 @@
   <section class="case-hero container" aria-labelledby="case-title">
     <div class="case-topline"><p class="eyebrow" data-i18n="sp.eyebrow">Thesis project · Control and automation</p><span class="status-label" data-i18n="sp.status">Electronics Engineering · ORT 2026</span></div>
     <div class="case-intro compact"><div><p class="model-label" data-i18n="sp.acronym">SISTEMA DE OPTIMIZACIÓN Y CONTROL DE POZOS DE AGUA</p><h1 id="case-title">SOCPA</h1></div>
-      <div class="intro-note"><p data-i18n="sp.intro">Several wells pump from the same aquifer into one tank. SOCPA decides, every six minutes, which pumps to run: it predicts the next six hours with a physical model and picks the plan that meets demand at the lowest energy cost, without overdrawing the wells or wearing out one pump more than the others.</p></div>
+      <div class="intro-note"><p data-i18n="sp.intro">Around the Raigón aquifer, nine out of ten people drink water that comes from a well. The pumps on those wells are usually switched on and off by simple rules that ignore what electricity costs at that hour and how much the aquifer can take. In our thesis we set out to measure how much there is to gain when the system plans a few hours ahead.</p></div>
     </div>
 
     <figure class="sp-figure sp-hero">
@@ -126,10 +126,20 @@
 
   <!-- ============ PROBLEM ============ -->
   <section class="case-section container" id="problem" aria-labelledby="problem-title">
-    <div class="section-kicker"><span data-i18n="sp.prob.kicker">THE PROBLEM</span><span data-i18n="sp.prob.kicker2">Groundwater in Uruguay</span></div>
-    <div class="editorial"><h2 id="problem-title" data-i18n="sp.prob.title">Many wells, one aquifer, a tariff that changes during the day</h2><div>
-      <p data-i18n="sp.prob.p1">Pumps on well fields are usually switched by fixed rules or by the operator's experience. That uses some wells far more than others, can draw the water down locally, and pumps at whatever hour the tank happens to run low, including the most expensive hours of the electricity tariff.</p>
-      <p data-i18n="sp.prob.p2">The case study is based on public data for the Raigón aquifer (San José), the most used groundwater system in the country: an industry with an authorised extraction of about 2 million m³ per year, its registered wells from the DINAGUA viewer, transmissivity from the 2024 monitoring report and the time-of-use tariff for large customers.</p>
+    <div class="section-kicker"><span data-i18n="sp.prob.kicker">THE PROBLEM</span><span data-i18n="sp.prob.kicker2">How well fields are run today</span></div>
+    <div class="editorial"><h2 id="problem-title" data-i18n="sp.prob.title">Today a pump starts when the tank runs low</h2><div>
+      <p data-i18n="sp.prob.p1">On a typical well field each pump has a start level and a stop level in the tank, or the operator decides which one to run. It works: the water gets there. But it has costs that are easy to miss.</p>
+      <p data-i18n="sp.prob.p2">If the tank drops at seven in the evening, the pumps run at seven in the evening, right in the peak hours, when energy costs about five times what it does at night. Some wells end up working far more than others, and the water around them drops more than it should. And pumps that start and stop all the time wear out sooner.</p>
+    </div></div>
+  </section>
+
+  <!-- ============ WHY IT MATTERS ============ -->
+  <section class="case-section container" id="why" aria-labelledby="why-title">
+    <div class="section-kicker"><span data-i18n="sp.why.kicker">WHY IT MATTERS</span><span data-i18n="sp.why.kicker2">Groundwater in Uruguay</span></div>
+    <div class="editorial"><h2 id="why-title" data-i18n="sp.why.title">An aquifer doesn't warn you when it's being overdrawn</h2><div>
+      <p data-i18n="sp.why.p1">The Raigón aquifer, in San José, is the most used groundwater system in the country, and most people in the area rely on it for drinking water. When it is overpumped the level falls slowly, and nobody notices until a well starts yielding less. That is why DINAGUA caps how many hours a day each well may pump.</p>
+      <p data-i18n="sp.why.p2">Energy, meanwhile, is one of the main costs of running a well field, and the tariff for large customers changes with the hour. Shifting the pumping by a few hours can save real money without taking out a single extra litre.</p>
+      <p data-i18n="sp.why.p3">So the question behind the project was whether both could be looked after at once: spend less on energy without asking more of the aquifer or the pumps.</p>
     </div></div>
     <ul class="sp-stats" aria-label="Case study figures" data-i18n-attr="aria-label:sp.prob.statsLabel">
       <li><strong>~1800 km²</strong><span data-i18n="sp.prob.s1">area of the Raigón aquifer system</span></li>
@@ -137,23 +147,33 @@
       <li><strong>18 h</strong><span data-i18n="sp.prob.s3">maximum daily pumping per well (DINAGUA)</span></li>
       <li><strong>×5</strong><span data-i18n="sp.prob.s4">peak energy price versus night (off-peak) price</span></li>
     </ul>
+  </section>
+
+  <!-- ============ SOLUTION ============ -->
+  <section class="case-section container" id="solution" aria-labelledby="solution-title">
+    <div class="section-kicker"><span data-i18n="sp.sol.kicker">THE SOLUTION</span><span>SOCPA</span></div>
+    <div class="editorial"><h2 id="solution-title" data-i18n="sp.sol.title">A controller that looks six hours ahead</h2><div>
+      <p data-i18n="sp.sol.p1">SOCPA decides which pumps to run, every six minutes. Using a physical model of the wells and the tank, the demand forecast and the electricity tariff, it simulates the next six hours, looks for the cheapest pumping plan that respects every limit, and applies only its first step. Six minutes later it measures again and starts over.</p>
+      <p data-i18n="sp.sol.p2">Unlike a level rule, it can get ahead of things: since it knows the peak starts at six in the evening, it fills the tank beforehand and lets the pumps rest through the expensive hours.</p>
+      <p data-i18n="sp.sol.p3">To keep it grounded, we built the case study from real public data: an industry on the Raigón with a permit to extract about 2 million m³ a year, its wells as registered in the DINAGUA viewer, transmissivity from the 2024 monitoring report and the UTE time-of-use tariff.</p>
+    </div></div>
     <div class="sp-goals">
-      <h3 data-i18n="sp.goals.title">What the controller has to balance</h3>
+      <h3 data-i18n="sp.goals.title">What it has to balance</h3>
       <ol>
-        <li><b data-i18n="sp.goals.g1t">Demand</b><span data-i18n="sp.goals.g1">Keep enough water in the tank at all times.</span></li>
-        <li><b data-i18n="sp.goals.g2t">Energy cost</b><span data-i18n="sp.goals.g2">Move pumping to cheaper hours when there is storage to do it.</span></li>
-        <li><b data-i18n="sp.goals.g3t">Aquifer</b><span data-i18n="sp.goals.g3">Do not let any well fall below its reference level.</span></li>
-        <li><b data-i18n="sp.goals.g4t">Equipment</b><span data-i18n="sp.goals.g4">Share running hours between pumps and avoid long runs and short cycles.</span></li>
+        <li><b data-i18n="sp.goals.g1t">Demand</b><span data-i18n="sp.goals.g1">The tank must never run short.</span></li>
+        <li><b data-i18n="sp.goals.g2t">Energy cost</b><span data-i18n="sp.goals.g2">Pump in the cheaper hours whenever there's room in the tank for it.</span></li>
+        <li><b data-i18n="sp.goals.g3t">Aquifer</b><span data-i18n="sp.goals.g3">Keep every well above its reference level.</span></li>
+        <li><b data-i18n="sp.goals.g4t">Equipment</b><span data-i18n="sp.goals.g4">Share the hours between pumps, with no endless runs and no short cycling.</span></li>
       </ol>
     </div>
   </section>
 
   <!-- ============ ARCHITECTURE ============ -->
   <section class="case-section container" id="architecture" aria-labelledby="arch-title">
-    <div class="section-kicker"><span data-i18n="sp.arch.kicker">ARCHITECTURE</span><span data-i18n="sp.arch.kicker2">A distributed closed loop</span></div>
-    <div class="editorial"><h2 id="arch-title" data-i18n="sp.arch.title">Measure in the field, decide in the centre</h2><div>
-      <p data-i18n="sp.arch.p1">Each well has a field node that measures the water level and switches its pump. The control node receives every level, solves the predictive controller and sends back an ON or OFF command. The whole loop runs every six minutes, which is fast compared with how slowly wells and tanks change.</p>
-      <p data-i18n="sp.arch.p2">The SCADA does not sit in the control loop: the control node writes a CSV log and the interface reads it. If the interface fails, control keeps running, and the reverse.</p>
+    <div class="section-kicker"><span data-i18n="sp.arch.kicker">ARCHITECTURE</span><span data-i18n="sp.arch.kicker2">Scale prototype</span></div>
+    <div class="editorial"><h2 id="arch-title" data-i18n="sp.arch.title">How it's put together</h2><div>
+      <p data-i18n="sp.arch.p1">Each well has a field node: an ESP8266 that reads the water level from a pressure sensor and switches the pump through a relay. Every node sends its level over MQTT to a Raspberry Pi 4, which runs the controller and sends back ON or OFF. Six minutes is plenty, since a well or a tank doesn't change much in that time.</p>
+      <p data-i18n="sp.arch.p2">We kept the SCADA out of the loop on purpose. The control node writes a CSV and the interface reads it, so if one of them goes down the other keeps working. The prototype is built at scale, with small 12 V pumps.</p>
     </div></div>
 
     <figure class="sp-figure sp-panel">
@@ -211,9 +231,9 @@
   <!-- ============ MODEL ============ -->
   <section class="case-section container" id="model" aria-labelledby="model-title">
     <div class="section-kicker"><span data-i18n="sp.model.kicker">PHYSICAL MODEL</span><span data-i18n="sp.model.kicker2">Scilab → OpenModelica → Python</span></div>
-    <div class="editorial"><h2 id="model-title" data-i18n="sp.model.title">Wells and tank as balances of flow</h2><div>
-      <p data-i18n="sp.model.p1">Each well is modelled as a vessel whose level rises with what the aquifer supplies and falls with what the pump extracts. Inflow follows Darcy's law through a coefficient derived from Thiem's equation; the pump's flow drops sharply as the level approaches its suction point. The tank adds the flow of every running pump and subtracts the demand.</p>
-      <p data-i18n="sp.model.p2">The model was checked first in Scilab/Xcos and then built from Modelica.Fluid components in OpenModelica, which acts as a digital twin with interference between wells and rain-driven recharge. The controller uses a lighter version of the same equations written in Python.</p>
+    <div class="editorial"><h2 id="model-title" data-i18n="sp.model.title">Each well as a flow balance</h2><div>
+      <p data-i18n="sp.model.p1">Think of each well as a container: the aquifer fills it and the pump empties it. Inflow follows Darcy's law, with a coefficient that comes from Thiem's equation, and the pump's flow drops sharply as the level nears its suction point. The tank adds up the flow of every running pump and subtracts the demand.</p>
+      <p data-i18n="sp.model.p2">We checked it first in Scilab/Xcos and then built it in OpenModelica with Modelica.Fluid components. That version works as a digital twin, with interference between wells and recharge from rain. The controller needed something lighter, so it uses a simpler version of the same equations written in Python.</p>
     </div></div>
 
     <div class="sp-model">
@@ -263,10 +283,10 @@
 
   <!-- ============ CONTROL ============ -->
   <section class="case-section container" id="control" aria-labelledby="control-title">
-    <div class="section-kicker"><span data-i18n="sp.ctrl.kicker">CONTROL SYSTEM</span><span data-i18n="sp.ctrl.kicker2">Economic model predictive control</span></div>
-    <div class="editorial"><h2 id="control-title" data-i18n="sp.ctrl.title">Plan six hours ahead, apply only the next step</h2><div>
-      <p data-i18n="sp.ctrl.p1">At every step the MPC takes the measured levels, simulates the system over the next six hours with the forecast demand and tariff, and searches for the pumping plan with the lowest total cost. Only the first action of that plan is sent to the pumps. Six minutes later the horizon moves forward and the problem is solved again with fresh measurements.</p>
-      <p data-i18n="sp.ctrl.p2">That is what lets it fill the tank before the 18:00–22:00 peak and then rest the pumps while the price is highest, something a level-threshold rule cannot do because it only reacts to the present.</p>
+    <div class="section-kicker"><span data-i18n="sp.ctrl.kicker">CONTROL</span><span data-i18n="sp.ctrl.kicker2">Economic MPC</span></div>
+    <div class="editorial"><h2 id="control-title" data-i18n="sp.ctrl.title">How it decides</h2><div>
+      <p data-i18n="sp.ctrl.p1">Technically it is an economic model predictive controller, built with do-mpc and solved with CasADi and IPOPT. The cost it minimises weighs the four goals above against each other through seven weights, and finding a good combination took a big part of the work.</p>
+      <p data-i18n="sp.ctrl.p2">Of each six-hour plan only the first action is used. The rest is thrown away and recomputed with new measurements, so if real demand drifts from the forecast the controller corrects itself at the next step.</p>
     </div></div>
 
     <figure class="sp-figure sp-panel">
@@ -318,9 +338,9 @@
 
   <!-- ============ SIMULATIONS ============ -->
   <section class="case-section container" id="results" aria-labelledby="sim-title">
-    <div class="section-kicker"><span data-i18n="sp.sim.kicker">SIMULATIONS</span><span data-i18n="sp.sim.kicker2">Tuning by campaign, not by hand</span></div>
-    <div class="editorial"><h2 id="sim-title" data-i18n="sp.sim.title">480 controllers, then the robust ones</h2><div>
-      <p data-i18n="sp.sim.p1">We sampled the seven weights with Latin Hypercube Sampling and ran each configuration for 48 hours in closed loop, comparing it with a reference controller that switches pumps by tank level and ignores the tariff. The best ten were rerun with ten demand profiles, and the chosen one for a full month.</p>
+    <div class="section-kicker"><span data-i18n="sp.sim.kicker">SIMULATIONS</span><span data-i18n="sp.sim.kicker2">Tuning the weights</span></div>
+    <div class="editorial"><h2 id="sim-title" data-i18n="sp.sim.title">480 configurations to settle on one</h2><div>
+      <p data-i18n="sp.sim.p1">Tuning seven weights by hand wasn't realistic, so we treated it as a campaign. We sampled 480 combinations with Latin Hypercube Sampling and ran each one for 48 hours in closed loop, always against a reference controller that switches pumps by tank level and ignores the tariff, the way it's done today. We took the best ten, ran them again with ten different demand profiles, and tested the winner over a simulated month. The figures below come from those simulations.</p>
     </div></div>
 
     <ol class="sp-funnel" aria-label="Selection process" data-i18n-attr="aria-label:sp.sim.funnelLabel">
@@ -337,8 +357,8 @@
     </div>
 
     <div class="sp-compute">
-      <h3 class="sp-h3" data-i18n="sp.comp.title">Does it fit on a Raspberry Pi?</h3>
-      <p class="sp-lead" data-i18n="sp.comp.lead">Time to compute one step for 6 wells on a Raspberry Pi 4 (4 GB), over four 24 h runs. The step has a budget of 6 minutes.</p>
+      <h3 class="sp-h3" data-i18n="sp.comp.title">Can a Raspberry Pi keep up?</h3>
+      <p class="sp-lead" data-i18n="sp.comp.lead">Time to compute one step with 6 wells on a Raspberry Pi 4 (4 GB), over four 24-hour runs. Each step has six minutes available.</p>
       <div class="sp-budget" role="img" aria-label="Average 6.6 s and worst case 47 s per step, out of a 360 s budget" data-i18n-attr="aria-label:sp.comp.aria">
         <div class="track"><div class="fill worst" style="--v:13"></div><div class="fill avg" style="--v:1.8"></div></div>
         <div class="scale"><span>0 s</span><span data-i18n="sp.comp.budget">360 s budget</span></div>
@@ -347,8 +367,8 @@
     </div>
 
     <div class="sp-chosen">
-      <div><h3 class="sp-h3" data-i18n="sp.run.title">One configuration, 48 hours</h3>
-      <p data-i18n="sp.run.p1">The tank stays out of the critical band, and the pumps run in long stretches that avoid the peak and share their hours. Its 48 h energy cost was 66 % of the reference.</p></div>
+      <div><h3 class="sp-h3" data-i18n="sp.run.title">The chosen configuration over 48 hours</h3>
+      <p data-i18n="sp.run.p1">The tank stays out of the critical band, and the pumps run in long stretches, take turns and stop during the peak. Over those 48 hours it spent 66 % of what the reference controller spent on energy.</p></div>
       <div class="sp-plots">
         <figure><img src="../assets/images/socpa/sim-48h-1600.webp" srcset="../assets/images/socpa/sim-48h-800.webp 800w, ../assets/images/socpa/sim-48h-1600.webp 1536w" sizes="(max-width:900px) 94vw, 60vw" width="1536" height="753" loading="lazy" decoding="async" alt="Simulation plots over 48 hours: level of the three wells, tank level, control actions of the three pumps and demand" data-i18n-attr="alt:sp.run.alt1"></figure>
         <figure><img src="../assets/images/socpa/sim-48h-b-1600.webp" srcset="../assets/images/socpa/sim-48h-b-800.webp 800w, ../assets/images/socpa/sim-48h-b-1600.webp 1536w" sizes="(max-width:900px) 94vw, 60vw" width="1536" height="753" loading="lazy" decoding="async" alt="Simulation plots over 48 hours: continuous on-time per pump, accumulated on-time and electricity tariff" data-i18n-attr="alt:sp.run.alt2"><figcaption data-i18n="sp.run.cap">Results from the thesis. Top: well and tank levels, pump commands and demand. Bottom: continuous and accumulated running time, and the tariff.</figcaption></figure>
@@ -359,13 +379,13 @@
   <!-- ============ SCADA ============ -->
   <section class="case-section container" id="scada" aria-labelledby="scada-title">
     <div class="section-kicker"><span>SCADA</span><span data-i18n="sp.scada.kicker2">Python · Flask · WebSockets</span></div>
-    <div class="editorial"><h2 id="scada-title" data-i18n="sp.scada.title">A supervision interface in the browser</h2><div>
-      <p data-i18n="sp.scada.p1">A custom web SCADA instead of a licensed one: a Flask server pushes changes to every open browser through Socket.IO, with a Leaflet map of the wells, Chart.js plots and Bootstrap so it also works on a phone. The operator sees each well's water column, flow, running hours and pump state, and edits the demand forecast that the MPC will use.</p>
-      <p data-i18n="sp.scada.p2">Each pump can run in automatic mode, under the MPC, or in manual mode; a pump in manual is removed from the controller's decisions. If a field node stops reporting, its pump is switched off and the station is marked inactive. The interface was stress-tested with updates above 10 Hz, corrupt files and several clients at once.</p>
+    <div class="editorial"><h2 id="scada-title" data-i18n="sp.scada.title">Supervision from the browser</h2><div>
+      <p data-i18n="sp.scada.p1">We built our own web SCADA rather than paying for a licence. A Flask server pushes every change to the open browsers through Socket.IO; there's a Leaflet map of the wells, Chart.js plots, and Bootstrap so it also works on a phone. The operator sees each well's water column, flow, running hours and pump state, and can edit the demand forecast the MPC will use.</p>
+      <p data-i18n="sp.scada.p2">Any pump can be switched to manual, and then the controller leaves it alone. If a field node stops reporting, its pump is turned off and the station shows as inactive. We stress-tested the interface with updates above 10 Hz, corrupt files and several clients at once.</p>
     </div></div>
     <figure class="sp-figure sp-shot dark"><img src="../assets/images/socpa/scada-1600.webp" srcset="../assets/images/socpa/scada-800.webp 800w, ../assets/images/socpa/scada-1600.webp 1600w" sizes="(max-width:1200px) 94vw, 1200px" width="1600" height="685" loading="lazy" decoding="async" alt="SCADA screen: map with the wells on the left, demand forecast chart on the right, and one card per well with level, flow, hours and pump state" data-i18n-attr="alt:sp.scada.alt"><figcaption data-i18n="sp.scada.cap">Main screen: well map, demand forecast and one card per station with auto/manual switch.</figcaption></figure>
   </section>
 
 </main><footer class="case-footer container"><span data-i18n="sp.footer.left">SOCPA · Electronics Engineering thesis, Universidad ORT Uruguay</span><span data-i18n="sp.footer.date">March 2026</span></footer>
-<script src="../assets/js/i18n.js?v=20261202d"></script>
+<script src="../assets/js/i18n.js?v=20261205a"></script>
 </body></html>
