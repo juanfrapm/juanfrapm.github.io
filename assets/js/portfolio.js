@@ -97,3 +97,48 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'-15% 0px -65% 0px', threshold:0});
   document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
 }
+
+// Hero schematic: hovering (or tapping) a wire probes that net on the oscilloscope.
+const schematic = document.querySelector('.schematic');
+if (schematic) {
+  const waves = [...schematic.querySelectorAll('.wave')];
+  const wires = [...schematic.querySelectorAll('.circuit .w')];
+  const sq = ch => schematic.querySelector(`.sq[data-ch="${ch}"]`);
+  const txt = ch => schematic.querySelector(`text[data-ch="${ch}"]`);
+  const defaults = { a: txt('a').textContent, b: txt('b').textContent, colorA: sq('a').getAttribute('fill') };
+  let current = null;
+  const show = net => {
+    if (net === current) return;
+    current = net;
+    const wave = net && schematic.querySelector(`.wave[data-wave="${net}"]`);
+    schematic.classList.toggle('probing', Boolean(wave));
+    wires.forEach(w => w.classList.toggle('on', Boolean(wave) && w.dataset.net === net));
+    waves.forEach(w => w.classList.toggle('is-on', wave ? w === wave : ['ch1', 'ch2'].includes(w.dataset.wave)));
+    txt('a').textContent = wave ? `PROBE · ${wave.dataset.name}` : defaults.a;
+    sq('a').setAttribute('fill', wave ? wave.dataset.color : defaults.colorA);
+    txt('b').textContent = wave ? wave.dataset.range : defaults.b;
+    sq('b').style.visibility = wave ? 'hidden' : '';
+  };
+  schematic.addEventListener('pointerover', event => {
+    const hit = event.target.closest('.hits path');
+    if (hit) show(hit.dataset.net);
+  });
+  schematic.addEventListener('pointerout', event => {
+    if (event.pointerType === 'touch') return; // a tap keeps the probe until the next tap
+    if (event.target.closest('.hits path') && !event.relatedTarget?.closest?.('.hits path')) show(null);
+  });
+  schematic.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') show(null);
+  });
+  schematic.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' && !event.target.closest('.hits path')) show(null);
+  });
+  if (window.matchMedia('(hover: none)').matches) {
+    const hint = schematic.querySelector('.hint');
+    const setHint = () => {
+      hint.textContent = document.documentElement.lang === 'es' ? 'Toque un cable para medirlo' : 'Tap a wire to probe it';
+    };
+    document.addEventListener('langchange', setHint);
+    setHint();
+  }
+}
