@@ -246,7 +246,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   position:relative;
   padding-top:90px;
   display:grid;
-  grid-template-columns:1.1fr 1fr;
+  grid-template-columns:1.7fr 1fr;
   column-gap:56px;
   align-items:center
 }
@@ -291,7 +291,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
 }
 
 .hero-description {
-  max-width:470px;
+  max-width:640px;
   margin-top:29px;
   color:#596664;
   font-size:1.0625rem;
@@ -372,117 +372,13 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   min-width:0
 }
 
-/* Hero schematic: one ink, one stroke weight, every wire ends on a pin. */
-.schematic {
-  width:100%;
-  height:auto;
-  fill:none;
-  stroke:var(--green);
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round
-}
-
-.schematic text {
-  stroke:none;
-  font-family:var(--mono);
-  font-size:9.5px
-}
-
-.schematic text:not([fill]) {
-  fill:var(--muted)
-}
-
-.schematic .j {
-  stroke:none
-}
-
-.schematic .lbl {
-  fill:#3B4B47
-}
-
-.schematic .val,.schematic .hint {
-  fill:#8FA39A
-}
-
-.schematic .hint {
-  font-size:8.5px
-}
-
-.schematic .pin,.schematic .tp {
-  font-size:8.5px
-}
-
-.schematic .tp {
-  font-weight:500
-}
-
-.schematic .part {
-  font-size:11px;
-  font-weight:500;
-  letter-spacing:.12em;
-  fill:var(--green)
-}
-
-.schematic .m {
-  font:600 15px var(--font);
-  fill:var(--green)
-}
-
-.schematic .w {
-  stroke-dasharray:1;
-  stroke-dashoffset:1;
-  animation:wire-draw 1.2s cubic-bezier(.6,0,.3,1) .2s forwards
-}
-
-.schematic .trace {
-  animation:scope-scroll 14s linear infinite
-}
-
-/* Probing: hovering a wire highlights its net and shows its waveform on the scope. */
-.schematic .wave {
-  fill:none;
-  stroke-width:1.8;
-  opacity:0;
-  transition:opacity .18s
-}
-
-.schematic .wave.is-on {
-  opacity:1
-}
-
-.schematic .hits path {
-  fill:none;
-  stroke:transparent;
-  stroke-width:14;
-  pointer-events:stroke;
-  cursor:crosshair;
-  animation:none
-}
-
-.schematic .circuit .w {
-  transition:opacity .18s,stroke-width .18s
-}
-
-.schematic.probing .circuit .w {
-  opacity:.28
-}
-
-.schematic.probing .circuit .w.on {
-  opacity:1;
-  stroke-width:2.8
-}
-
-@keyframes wire-draw {
-  to {
-    stroke-dashoffset:0
-  }
-}
-
-@keyframes scope-scroll {
-  to {
-    transform:translateX(-664px)
-  }
+/* Hero: 3D logo (WebGL canvas from logo3d.js), scaled to the column. */
+.hero-logo {
+  display:block;
+  width:min(480px,100%)!important;
+  height:auto!important;
+  aspect-ratio:1;
+  margin-inline:auto
 }
 
 .hero-footer {
@@ -636,8 +532,30 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   background:#fff
 }
 
-.project-visual:hover img {
+.project-visual:hover img,.project-visual:hover .card-svg {
   transform:scale(1.025)
+}
+
+/* SOCPA card: inline diagram so its labels follow the page language. */
+.card-svg {
+  display:block;
+  width:100%;
+  height:100%;
+  background:#fff;
+  transition:transform .35s;
+  font-family:var(--font)
+}
+.card-svg text { fill:var(--text) }
+.card-svg .t-label { font-size:22px; font-weight:700 }
+.card-svg .t-small { font-size:19px; font-weight:600 }
+.card-svg .t-mono { font:600 18px var(--mono) }
+.card-svg .t-water { fill:#3A7CA5 }
+.card-svg .t-green { fill:var(--green) }
+.card-svg .t-white { fill:#fff }
+
+/* The counter render fills the whole frame; the board may crop at top and bottom. */
+.project-visual img.fill-frame {
+  object-fit:cover
 }
 
 .image-open {
@@ -1188,7 +1106,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   }
   .hero {
     padding-top:70px;
-    grid-template-columns:1.13fr 1fr
+    grid-template-columns:1.55fr 1fr
   }
   .hero h1 {
     font-size:clamp(2.4rem,4.4vw,3.3rem)
@@ -1615,9 +1533,6 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   }
   .button:hover,.project-card:hover,.project-visual:hover img {
     transform:none
-  }
-  .schematic .w {
-    stroke-dasharray:none
   }
 }
 
