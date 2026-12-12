@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "filename": "automotive-ecu.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "meta": {
+      "version": 1
+    }
+  },
+  "sheets": [
+    [
+      "e840285d-9128-50de-a0fd-b0069df2e053",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

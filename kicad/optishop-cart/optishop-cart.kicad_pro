@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "filename": "optishop-cart.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "meta": {
+      "version": 1
+    }
+  },
+  "sheets": [
+    [
+      "dffec9ce-020e-534d-91ad-a8c608cac64e",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

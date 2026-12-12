@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "OptiShop")(type "KiCad")(uri "${KIPRJMOD}/OptiShop.kicad_sym")(options "")(descr "Modules used in the OptiShop cart unit"))
+)

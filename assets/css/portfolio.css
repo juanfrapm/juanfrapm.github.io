@@ -1061,10 +1061,38 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   margin-top:12px
 }
 
-.dialog-content>p:last-of-type {
+.dialog-content>p:not(.eyebrow) {
   color:#4E5E57;
   margin-top:26px;
   line-height:1.9
+}
+
+.dialog-content>h3 {
+  font-size:1.25rem;
+  letter-spacing:-.02em;
+  margin-top:42px
+}
+
+.dialog-content>h3+p:not(.eyebrow) {
+  margin-top:14px
+}
+
+.detail-list {
+  margin:16px 0 0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid var(--line)
+}
+
+.detail-list li {
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  color:#4E5E57;
+  line-height:1.75
+}
+
+.detail-list strong {
+  color:var(--text)
 }
 
 .dialog-content figure {
@@ -1456,7 +1484,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
     min-height:42px
   }
   .project-grid {
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
     gap:25px
   }
   .project-visual {
