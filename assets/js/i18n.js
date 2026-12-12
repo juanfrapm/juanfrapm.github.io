@@ -208,14 +208,10 @@
     'about.job2.text': 'Clases teóricas y prácticas de Cálculo y Ecuaciones Diferenciales. Diseño de material y evaluaciones.',
     'about.education': 'Formación',
     'about.edu1.title': 'Ingeniería en Electrónica',
-    'about.edu2.title': 'Licenciatura en Electrónica',
-    'about.edu2.place': 'Universidad ORT Uruguay · Promedio 91/100',
-    'about.edu3.title': 'Asistente en Ingeniería Electrónica',
-    'about.edu3.place': 'Universidad ORT Uruguay · Título intermedio',
 
     /* ---------- Contact & footer ---------- */
     'contact.eyebrow': 'Contacto',
-    'contact.title': 'Puede escribirme<br>por <span>correo.</span>',
+    'contact.title': 'Contactame para<br><span>trabajar conmigo.</span>',
     'contact.text': 'Me interesan los trabajos en instrumentación, control y sistemas embebidos,<br class="desktop-break"> y con gusto converso sobre cualquiera de los proyectos de esta página.',
     'footer.top': 'Volver arriba',
     'footer.role': 'Juan Francisco Pirez · Ingeniero Electrónico',
