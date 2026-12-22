@@ -911,6 +911,206 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   color:var(--accent)
 }
 
+/* Project in progress: dark band that leads to bird-laser/. The render uses the same green as the band. */
+.progress-section {
+  background:var(--green);
+  color:#FFFFFF;
+  overflow:hidden
+}
+
+.progress-inner {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  min-height:680px
+}
+
+.progress-copy {
+  position:relative;
+  z-index:1;
+  padding-block:84px;
+  align-self:center
+}
+
+.progress-copy h2 {
+  text-wrap:balance;
+  font-size:clamp(2.3rem,4vw,3.6rem);
+  line-height:1.1;
+  letter-spacing:-.05em;
+  font-weight:650
+}
+
+.progress-copy h3 {
+  margin-top:30px;
+  font-size:1.5rem;
+  line-height:1.25;
+  letter-spacing:-.025em;
+  font-weight:650
+}
+
+.progress-text {
+  max-width:520px;
+  margin-top:12px;
+  color:#D3E0DA
+}
+
+.progress-stages {
+  list-style:none;
+  margin:38px 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:1.35fr 1fr 1fr;
+  max-width:560px
+}
+
+.progress-stages li {
+  position:relative;
+  padding:26px 18px 0 0;
+  font-size:.875rem;
+  line-height:1.5
+}
+
+.progress-stages li:before {
+  content:'';
+  position:absolute;
+  top:6px;
+  left:0;
+  right:0;
+  border-top:1.5px dashed #6F9388
+}
+
+.progress-stages li:after {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:14px;
+  height:14px;
+  border:2px solid #6F9388;
+  background:var(--green)
+}
+
+.progress-stages .done:before {
+  border-top:2px solid #FFFFFF
+}
+
+.progress-stages .done:after {
+  background:#FFFFFF;
+  border-color:#FFFFFF
+}
+
+.progress-stages .next:after {
+  border-color:#FFFFFF
+}
+
+.progress-stages b {
+  display:block;
+  font-weight:650
+}
+
+.progress-stages span {
+  color:#B9CEC5
+}
+
+.progress-latest {
+  margin-top:34px;
+  font-size:1rem;
+  line-height:1.6
+}
+
+.progress-latest span {
+  display:block;
+  font:400 .8125rem/1.7 var(--mono);
+  color:#A9C2B8
+}
+
+.progress-latest a {
+  text-decoration:underline;
+  text-decoration-color:#6F9388;
+  text-underline-offset:5px
+}
+
+.progress-latest a:hover {
+  text-decoration-color:#FFFFFF
+}
+
+.button.progress-cta {
+  margin-top:30px;
+  color:var(--text);
+  border-color:#FFFFFF;
+  box-shadow:4px 4px 0 var(--bordo)
+}
+
+.button.progress-cta:hover {
+  box-shadow:2px 2px 0 var(--bordo)
+}
+
+.button.progress-cta:after {
+  content:'\2192'
+}
+
+.progress-section :focus-visible {
+  outline-color:#FFFFFF
+}
+
+.progress-visual {
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:46%;
+  width:calc(54% + (100vw - 100%)/2)
+}
+
+.progress-visual img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:left center
+}
+
+@media(max-width:900px) {
+  .progress-inner {
+    display:block;
+    min-height:0
+  }
+  .progress-copy {
+    padding-block:60px 12px
+  }
+  .progress-visual {
+    position:static;
+    display:block;
+    width:100vw;
+    margin-left:calc((100% - 100vw)/2)
+  }
+  .progress-visual img {
+    height:auto;
+    max-height:460px
+  }
+}
+
+/* Between the phone menu and a full bar there is no room for every link. */
+@media(min-width:541px) and (max-width:690px) {
+  .main-nav a[href="#in-progress"] {
+    display:none
+  }
+}
+
+@media(max-width:540px) {
+  .progress-stages {
+    grid-template-columns:1fr;
+    row-gap:18px
+  }
+  .progress-stages li {
+    padding:0 0 0 30px
+  }
+  .progress-stages li:before {
+    display:none
+  }
+  .progress-stages li:after {
+    top:4px
+  }
+}
+
 .contact-section {
   border-block:1px solid var(--line);
   background:#F1F4F2
@@ -1569,7 +1769,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
     background:white;
     color:#202A29
   }
-  .site-header,.hero-art,.hero-actions,.filters,.project-toolbar,.contact-section,.site-footer,.project-dialog,.skip-link {
+  .site-header,.hero-art,.hero-actions,.filters,.project-toolbar,.contact-section,.progress-visual,.site-footer,.project-dialog,.skip-link {
     display:none!important
   }
   .container {
