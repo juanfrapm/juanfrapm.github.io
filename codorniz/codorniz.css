@@ -1,0 +1,102 @@
+/* Proyecto codorniz page. Builds on portfolio.css and the shared case layout in digital-counter/counter.css. */
+.case-intro.compact h1{font-size:clamp(3.4rem,8vw,6.5rem)}
+.editorial p+p{margin-top:1rem}
+.cz-under{font:.8rem/1.6 var(--mono);color:var(--muted);margin-top:1.4rem;max-width:760px}
+.cz-last{padding-bottom:5rem}
+
+/* Buttons shared by the board comparison and the 3D model */
+.cz-pick{display:flex;flex-wrap:wrap;gap:.5rem}
+.cz-pick button{min-height:44px;padding:.45rem 1rem;border:1px solid #9DB0A8;border-radius:3px;background:#fff;font:500 .9rem var(--font);color:var(--text);transition:background .15s,color .15s,border-color .15s}
+.cz-pick button:hover{border-color:var(--green)}
+.cz-pick button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.cz-pick button:focus-visible{outline:3px solid var(--bordo);outline-offset:2px}
+
+/* Two boards at the same scale: 90 mm and 140 mm wide */
+.cz-compare{background:#E9EEEB;border-radius:5px;padding:clamp(1rem,2.4vw,2rem) clamp(1rem,2.4vw,2rem) 0}
+.cz-boards{display:grid;grid-template-columns:90fr 140fr;grid-template-rows:auto 1fr;grid-template-areas:"proto pcb" "proto read";column-gap:clamp(.8rem,3vw,2.4rem);margin-top:clamp(1rem,2vw,1.6rem)}
+.cz-proto{grid-area:proto}.cz-pcb{grid-area:pcb}.cz-read{grid-area:read}
+.cz-board{position:relative;align-self:start;filter:drop-shadow(0 10px 14px rgba(20,40,36,.24))}
+.cz-board img{width:100%;height:auto}
+.cz-board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cz-dim{fill:#0B1F1D;opacity:.62}
+.cz-spot{fill:none;stroke:#fff;stroke-width:.9;vector-effect:none}
+.cz-layer{opacity:0;transition:opacity .28s}
+.cz-layer.on{opacity:1}
+.cz-read{padding:1.5rem 0 1.2rem}
+.cz-read article+article{margin-top:1.6rem}
+.cz-compare.is-live .cz-read article{display:none;margin:0}
+.cz-compare.is-live .cz-read article.on{display:block}
+.cz-read h3{font-size:1.35rem;letter-spacing:-.03em;margin-bottom:.8rem}
+.cz-read dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,2rem)}
+.cz-read dt{font:.78rem var(--mono);color:var(--green);margin-bottom:.35rem}
+.cz-read dd{margin:0;font-size:.96rem;line-height:1.6}
+.cz-compare>figcaption{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #C9D5CF;margin-top:1.4rem;padding:1rem 0}
+
+/* Proofs of concept */
+.cz-tests{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.cz-tests li{border-top:2px solid var(--green);padding-top:1rem}
+.cz-tests span{font:.8rem var(--mono);color:var(--green)}
+.cz-tests h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.02em;margin:.3rem 0 .5rem}
+.cz-tests p{font-size:.95rem;color:var(--muted);line-height:1.6}
+
+/* Prototype and panel */
+.cz-proto-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:start}
+.cz-proto-grid h2{font-size:clamp(1.7rem,2.5vw,2.2rem);line-height:1.18;letter-spacing:-.045em;margin-bottom:1.6rem}
+.cz-proto-grid figure img{border-radius:4px}
+.cz-notes{margin:0}
+.cz-notes>div{border-top:1px solid #ced7d1;padding:1rem 0}
+.cz-notes dt{font-weight:700;letter-spacing:-.01em;margin-bottom:.25rem}
+.cz-notes dd{margin:0;font-size:.95rem;line-height:1.65;color:var(--muted)}
+.cz-band{margin-top:2.5rem;padding:4rem 0}
+.cz-band section{scroll-margin-top:5rem}
+.cz-screens{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,21vw,248px);gap:clamp(1.2rem,3vw,2.5rem);align-items:center;margin-top:2.5rem}
+.cz-desk img,.cz-panel-more figure img{border:1px solid #C3CEC8;border-radius:5px}
+.cz-desk img{box-shadow:0 14px 34px rgba(20,40,36,.13)}
+.cz-phone img{border:7px solid #1D2B2A;border-radius:26px;box-shadow:0 14px 34px rgba(20,40,36,.18)}
+.cz-panel-more{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,4vw,4rem);align-items:start;margin-top:3rem}
+
+/* PCB */
+.cz-pcb-pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+.cz-pcb-pair img{border-radius:4px}
+
+/* 3D model */
+.cz-3d{margin-top:2.5rem;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
+.cz-stage{position:relative;height:clamp(340px,54vw,620px);background:#E3EAE7;overflow:hidden}
+.cz-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
+.cz-stage canvas:active{cursor:grabbing}
+.cz-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cz-3d.is-live .cz-poster{display:none}
+.cz-stage svg,.cz-tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cz-stage svg line{stroke:var(--text);stroke-width:1;opacity:.5}
+.cz-tags span{position:absolute;left:0;top:0;padding:3px 8px 2px;background:#fff;border-bottom:3px solid var(--c);border-radius:3px;font:600 13px/1.3 var(--font);white-space:nowrap}
+.cz-3d-bar{padding:1.1rem 1.5rem 1.2rem;border-top:1px solid var(--line)}
+.cz-3d-bar p{min-height:1.75em;margin-bottom:.8rem;font-weight:600}
+.cz-3d:not(.is-live) .cz-pick{visibility:hidden}
+.cz-3d figcaption{padding:1rem 1.5rem;background:#EFF2EF}
+
+@media(max-width:900px){
+  .cz-tests{grid-template-columns:1fr 1fr}
+  .cz-proto-grid,.cz-panel-more{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .cz-boards{grid-template-areas:"proto pcb" "read read"}
+  .cz-pcb-pair{grid-template-columns:1fr;gap:1rem}
+  .cz-screens{grid-template-columns:1fr}
+  .cz-phone{width:min(230px,70%);margin:0 auto}
+}
+@media(max-width:640px){
+  .cz-nav a:nth-child(3),.cz-nav a:nth-child(4){display:none}
+  .cz-nav a:nth-child(2){display:inline}
+  .cz-pick{gap:.4rem}
+  .cz-pick button{padding:.4rem .75rem;font-size:.85rem}
+  .cz-read dl{grid-template-columns:1fr;gap:.9rem}
+  .cz-spot{stroke-width:1.6}
+  .cz-compare>figcaption{display:block;font-size:.7rem}
+  .cz-compare>figcaption span{display:block}
+  .cz-tests{grid-template-columns:1fr;gap:1.2rem;margin-top:2rem}
+  .cz-band{padding:3rem 0}
+  .cz-stage{height:400px}
+  .cz-tags span{font-size:11px;padding:2px 5px 1px}
+  .cz-3d-bar,.cz-3d figcaption{padding-left:1rem;padding-right:1rem}
+}
+@media(prefers-reduced-motion:reduce){.cz-layer{transition:none}}

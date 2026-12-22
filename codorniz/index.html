@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title data-i18n="cz.meta.title">Proyecto codorniz, a remote-controlled field cage — Juan Francisco Pirez</title>
+  <meta name="description" data-i18n-attr="content:cz.meta.description" content="How a live-capture cage controlled from a phone went from an ESP32-CAM on perfboard to a four-layer PCB with LTE and solar charging, and a 3D model of the cage and its enclosure.">
+  <link rel="canonical" href="https://juanfrapm.github.io/codorniz/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Proyecto codorniz — From perfboard to a custom PCB">
+  <meta property="og:description" content="A live-capture cage you can watch and operate from a phone: prototype, web panel, four-layer PCB and 3D model.">
+  <meta property="og:url" content="https://juanfrapm.github.io/codorniz/">
+  <meta property="og:image" content="https://juanfrapm.github.io/assets/images/codorniz/card-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=20261212c">
+  <link rel="stylesheet" href="../digital-counter/counter.css?v=20261202b">
+  <link rel="stylesheet" href="codorniz.css?v=20261221d">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../" aria-label="Juan Francisco Pirez, portfolio" data-i18n-attr="aria-label:dc.brandLabel"><span class="brand-mark"><svg class="logo" viewBox="0 0 100 79.49" aria-hidden="true" focusable="false"><path d="M50.000,0.000 L50.000,27.246 A33.392,27.246 0 0 1 16.608,0.000 Z M0.000,27.246 L49.823,27.246 A66.785,53.960 0 0 1 0.000,79.436 Z M100.000,52.246 L50.177,52.246 A66.785,53.960 0 0 1 100.000,0.055 Z M50.000,79.492 L50.000,52.246 A33.392,27.246 0 0 1 83.392,79.492 Z" fill="currentColor"/></svg></span><span class="brand-label" data-i18n="brand.label">Electronics<br>Engineer</span></a>
+  <div class="header-actions">
+    <nav class="case-nav cz-nav" aria-label="Project sections" data-i18n-attr="aria-label:dc.nav.label"><a href="../#projects" data-i18n="dc.nav.all">All work</a><a href="#prototype" data-i18n="cz.nav.proto">Prototype</a><a href="#pcb">PCB</a><a href="#cage" data-i18n="cz.nav.cage">3D cage</a></nav>
+    <button class="lang-switch" type="button" aria-label="Ver en español" lang="es"><span data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang="es">ES</span></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="case-hero container" aria-labelledby="case-title">
+    <div class="case-topline"><p class="eyebrow" data-i18n="cz.eyebrow">Embedded systems · IoT</p><span class="status-label" data-i18n="dc.status">In development</span></div>
+    <div class="case-intro compact"><div><h1 id="case-title">Proyecto codorniz</h1></div>
+      <div class="intro-note"><p data-i18n="cz.intro">A live-capture cage for the field that you watch and operate from a phone. It started as an ESP32-CAM on perfboard. The next version is a four-layer PCB of its own, already routed.</p></div>
+    </div>
+
+    <figure class="cz-compare" id="compare">
+      <div class="cz-pick" role="group" aria-label="Choose a function to find it on both boards" data-i18n-attr="aria-label:cz.pick"><button type="button" data-fn="cam" aria-pressed="true" data-i18n="cz.fn.cam">Camera</button><button type="button" data-fn="det" aria-pressed="false" data-i18n="cz.fn.det">Detection</button><button type="button" data-fn="door" aria-pressed="false" data-i18n="cz.fn.door">Door</button><button type="button" data-fn="snd" aria-pressed="false" data-i18n="cz.fn.snd">Sound</button><button type="button" data-fn="net" aria-pressed="false" data-i18n="cz.fn.net">Connection</button><button type="button" data-fn="pwr" aria-pressed="false" data-i18n="cz.fn.pwr">Power</button></div>
+      <div class="cz-boards">
+        <div class="cz-board cz-proto"><img src="../assets/images/codorniz/perfboard-1080.webp" srcset="../assets/images/codorniz/perfboard-540.webp 540w, ../assets/images/codorniz/perfboard-1080.webp 1080w" sizes="(max-width:1200px) 37vw, 430px" width="1080" height="1800" fetchpriority="high" alt="Perfboard prototype seen from above: ESP32-CAM, motion sensor, buzzer, step-up converter and screw terminals" data-i18n-attr="alt:cz.proto.alt"><svg viewBox="0 0 90 150" aria-hidden="true"></svg></div>
+        <div class="cz-board cz-pcb"><img src="../assets/images/codorniz/pcb-top-1920.webp" srcset="../assets/images/codorniz/pcb-top-960.webp 960w, ../assets/images/codorniz/pcb-top-1920.webp 1920w" sizes="(max-width:1200px) 57vw, 670px" width="1920" height="1372" fetchpriority="high" alt="3D render of the new PCB seen from above, with the LTE modem, ESP32-S3, SIM holder and field connectors" data-i18n-attr="alt:cz.pcb.alt"><svg viewBox="0 0 140 100" aria-hidden="true"></svg></div>
+        <div class="cz-read" aria-live="polite">
+        <article data-fn="cam"><h3 data-i18n="cz.fn.cam">Camera</h3><dl><div><dt data-i18n="cz.before">Prototype</dt><dd data-i18n="cz.fn.cam.a">An ESP32-CAM module with an OV3660 camera. It does everything: video, sensors and Wi-Fi.</dd></div><div><dt data-i18n="cz.after">New PCB</dt><dd data-i18n="cz.fn.cam.b">An ESP32-S3 with 8 MB of PSRAM, a connector for a camera without IR filter and three infrared LEDs to see at night.</dd></div></dl></article>
+        <article data-fn="det"><h3 data-i18n="cz.fn.det">Detection</h3><dl><div><dt data-i18n="cz.before">Prototype</dt><dd data-i18n="cz.fn.det.a">One PIR motion sensor. It takes three confirmations within 120 seconds to send an alert.</dd></div><div><dt data-i18n="cz.after">New PCB</dt><dd data-i18n="cz.fn.det.b">The PIR only wakes the unit up. Two infrared beams check that the animal is fully inside and that nothing is under the door.</dd></div></dl></article>
+        <article data-fn="door"><h3 data-i18n="cz.fn.door">Door</h3><dl><div><dt data-i18n="cz.before">Prototype</dt><dd data-i18n="cz.fn.door.a">A step-up converter feeds a continuous-rotation servo that pulls a rope. It moves for a set time and has no idea where it stopped.</dd></div><div><dt data-i18n="cz.after">New PCB</dt><dd data-i18n="cz.fn.door.b">An H-bridge that measures the actuator's current, and a switch that blocks it in hardware while someone is working on the cage.</dd></div></dl></article>
+        <article data-fn="snd"><h3 data-i18n="cz.fn.snd">Sound</h3><dl><div><dt data-i18n="cz.before">Prototype</dt><dd data-i18n="cz.fn.snd.a">A small buzzer: five short beeps to scare off an animal that shouldn't be there.</dd></div><div><dt data-i18n="cz.after">New PCB</dt><dd data-i18n="cz.fn.snd.b">A protected 12 V output for a weatherproof siren.</dd></div></dl></article>
+        <article data-fn="net"><h3 data-i18n="cz.fn.net">Connection</h3><dl><div><dt data-i18n="cz.before">Prototype</dt><dd data-i18n="cz.fn.net.a">The Wi-Fi built into the ESP32-CAM. It needs a known network within range.</dd></div><div><dt data-i18n="cz.after">New PCB</dt><dd data-i18n="cz.fn.net.b">An LTE Cat-1 modem with its own SIM and an external antenna, for places with no Wi-Fi at all.</dd></div></dl></article>
+        <article data-fn="pwr"><h3 data-i18n="cz.fn.pwr">Power</h3><dl><div><dt data-i18n="cz.before">Prototype</dt><dd data-i18n="cz.fn.pwr.a">A USB power bank. A transistor and a few resistors draw a pulse every five seconds so it doesn't switch itself off.</dd></div><div><dt data-i18n="cz.after">New PCB</dt><dd data-i18n="cz.fn.pwr.b">A solar panel and a LiFePO4 battery, with a charger that tracks the panel's maximum power point and a gauge that counts the charge.</dd></div></dl></article>
+        </div>
+      </div>
+      <figcaption><span data-i18n="cz.cap1">Both boards at the same scale: 90 × 150 mm and 140 × 100 mm</span><span data-i18n="cz.cap2">Left, photo. Right, KiCad render; not manufactured yet</span></figcaption>
+    </figure>
+
+    <dl class="project-facts"><div><dt data-i18n="dc.facts.work">My work</dt><dd data-i18n="cz.facts.work">Electronics, firmware, server and web panel, PCB, 3D model</dd></div><div><dt data-i18n="dc.facts.tools">Tools</dt><dd>KiCad 10 · Arduino · Node.js · Three.js</dd></div><div><dt data-i18n="cz.facts.when">Timeline</dt><dd data-i18n="cz.facts.whenVal">August 2026 to today</dd></div><div><dt data-i18n="dc.facts.stage">Stage</dt><dd data-i18n="cz.facts.stage">Prototype built. PCB routed, in review</dd></div></dl>
+  </section>
+
+  <section class="case-section container" aria-labelledby="brief-title">
+    <div class="section-kicker"><span data-i18n="cz.brief.kicker">THE BRIEF</span><span data-i18n="cz.brief.kicker2">First version</span></div>
+    <div class="editorial"><h2 id="brief-title" data-i18n="cz.brief.title">See the cage, then decide from afar</h2><div>
+      <p data-i18n="cz.brief.p1">The first version had a short scope: show the inside of a cage installed in the field and let a person decide when to close it. No automatic capture. The decision stays with the operator.</p>
+      <p data-i18n="cz.brief.p2">The place sets the rest of the rules. There may be no mains power, nobody is nearby to press a reset button, and a restart must never close the door by accident.</p>
+    </div></div>
+    <ol class="cz-tests">
+      <li><span>1</span><h3 data-i18n="cz.t1.q">Can it notice something moving?</h3><p data-i18n="cz.t1.a">A PIR sensor wired to the ESP32-CAM.</p></li>
+      <li><span>2</span><h3 data-i18n="cz.t2.q">Does the alert reach the phone?</h3><p data-i18n="cz.t2.a">A WhatsApp message when motion starts.</p></li>
+      <li><span>3</span><h3 data-i18n="cz.t3.q">Can it move something?</h3><p data-i18n="cz.t3.a">Timed pulses for a solenoid. A servo with a rope took its place later.</p></li>
+      <li><span>4</span><h3 data-i18n="cz.t4.q">Does it work from another network?</h3><p data-i18n="cz.t4.a">Video and commands through a server on the internet.</p></li>
+    </ol>
+    <p class="cz-under" data-i18n="cz.tests.cap">Four proofs of concept, from 28 to 30 August 2026. Each sketch answered one question before I put them together.</p>
+  </section>
+
+  <section class="case-section container" id="prototype" aria-labelledby="proto-title">
+    <div class="section-kicker"><span data-i18n="cz.proto.kicker">PROTOTYPE</span><span data-i18n="cz.proto.kicker2">ESP32-CAM on perfboard</span></div>
+    <div class="cz-proto-grid">
+      <figure><img src="../assets/images/codorniz/prototype-box-1600.webp" srcset="../assets/images/codorniz/prototype-box-800.webp 800w, ../assets/images/codorniz/prototype-box-1600.webp 1600w" sizes="(max-width:900px) 94vw, 56vw" width="1600" height="1400" loading="lazy" decoding="async" alt="The prototype inside a white 3D-printed hinged box: the perfboard on the left half and the servo, wired to it, on the right half" data-i18n-attr="alt:cz.box.alt"><figcaption data-i18n="cz.box.cap">The prototype in its 3D-printed box. The servo on the right pulls the rope that releases the cage.</figcaption></figure>
+      <div>
+        <h2 id="proto-title" data-i18n="cz.proto.title">Off-the-shelf modules, and the workarounds they need</h2>
+        <dl class="cz-notes">
+          <div><dt data-i18n="cz.n1.t">A power bank that falls asleep</dt><dd data-i18n="cz.n1">Power banks switch off when the load is small. The board turns on a resistor load for one second out of every five to keep it awake.</dd></div>
+          <div><dt data-i18n="cz.n2.t">Two loads that can't overlap</dt><dd data-i18n="cz.n2">The servo and that load take turns, so their peaks don't add up. A 2200 µF capacitor sits next to the servo supply.</dd></div>
+          <div><dt data-i18n="cz.n3.t">A servo with no position</dt><dd data-i18n="cz.n3">It turns for 1.2 seconds and stops. Letting the rope go is the same time in reverse, so the travel is approximate.</dd></div>
+          <div><dt data-i18n="cz.n4.t">One pin, two jobs</dt><dd data-i18n="cz.n4">The ESP32-CAM ran out of free pins. The servo shares one with the programming port and has to be unplugged to load new firmware.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="interface-band cz-band"><section class="container" id="panel" aria-labelledby="panel-title">
+    <div class="section-kicker"><span data-i18n="cz.panel.kicker">WEB PANEL</span><span data-i18n="cz.panel.kicker2">Node.js · WebSockets</span></div>
+    <div class="editorial"><h2 id="panel-title" data-i18n="cz.panel.title">The operator's side</h2><div>
+      <p data-i18n="cz.panel.p1">The board opens an encrypted connection to a small Node.js server, and the operator signs in from any browser. Neither end needs its router configured.</p>
+      <p data-i18n="cz.panel.p2">Video only travels while someone is watching. If the page closes or the connection drops, the camera stops within 30 seconds.</p>
+    </div></div>
+    <div class="cz-screens">
+      <figure class="cz-desk"><img src="../assets/images/codorniz/panel-desktop-1600.webp" srcset="../assets/images/codorniz/panel-desktop-800.webp 800w, ../assets/images/codorniz/panel-desktop-1600.webp 1600w" sizes="(max-width:900px) 94vw, 850px" width="1600" height="1063" loading="lazy" decoding="async" alt="Web panel in a desktop browser: cage video on the left; capture, release and scare buttons, motion alerts and Wi-Fi signal on the right" data-i18n-attr="alt:cz.desk.alt"></figure>
+      <figure class="cz-phone"><img src="../assets/images/codorniz/panel-phone-780.webp" width="780" height="1600" loading="lazy" decoding="async" alt="The same panel on a phone" data-i18n-attr="alt:cz.phone.alt"></figure>
+    </div>
+    <p class="cz-under" data-i18n="cz.panel.cap">The real panel, connected to a simulated unit for these screenshots. The video frame comes from the 3D model further down.</p>
+    <div class="cz-panel-more">
+      <dl class="cz-notes">
+        <div><dt data-i18n="cz.o1.t">“Executed” doesn't mean captured</dt><dd data-i18n="cz.o1">The board confirms that it drove the output, not that the door closed. The panel says so next to the buttons.</dd></div>
+        <div><dt data-i18n="cz.o2.t">Commands that expire</dt><dd data-i18n="cz.o2">Each command asks for confirmation, lasts five seconds and is never retried. A late command can't surprise anyone.</dd></div>
+        <div><dt data-i18n="cz.o3.t">Changing Wi-Fi without losing the unit</dt><dd data-i18n="cz.o3">The new network goes on trial for 90 seconds. If the board can't get back to the server, it returns to the previous one.</dd></div>
+      </dl>
+      <figure><img src="../assets/images/codorniz/panel-settings-1600.webp" srcset="../assets/images/codorniz/panel-settings-800.webp 800w, ../assets/images/codorniz/panel-settings-1600.webp 1600w" sizes="(max-width:900px) 94vw, 620px" width="1600" height="1346" loading="lazy" decoding="async" alt="Lower part of the panel: forms to change the Wi-Fi network and the WhatsApp number, and the remote log of the board" data-i18n-attr="alt:cz.set.alt"><figcaption data-i18n="cz.set.cap">Remote settings and the board's log, readable without a cable.</figcaption></figure>
+    </div>
+  </section></div>
+
+  <section class="case-section container" id="pcb" aria-labelledby="pcb-title">
+    <div class="section-kicker"><span data-i18n="cz.pcb.kicker">PCB DESIGN</span><span data-i18n="cz.pcb.kicker2">KiCad 10 · four layers</span></div>
+    <div class="editorial"><h2 id="pcb-title" data-i18n="cz.pcb.title">Everything the prototype lacked, on one board</h2><div>
+      <p data-i18n="cz.pcb.p1">The new board replaces the modules and adds LTE, solar charging, night vision and a door that reports back. Parts are grouped by function, with the radio and antenna on one side and the high-current blocks on the other.</p>
+      <p data-i18n="cz.pcb.p2">Some safety rules don't depend on the firmware. The door only moves if the 12 V rail is on, the driver gets its command and the maintenance switch is in RUN. After any reset, the outputs start off.</p>
+      <p data-i18n="cz.pcb.p3">Charging works the same way. The charger wakes up set to 4.2 V, too much for a LiFePO4 cell that takes 3.65 V at most, so the hardware keeps it disabled until the firmware sets the right voltage.</p>
+    </div></div>
+    <div class="cz-pcb-pair">
+      <figure><img src="../assets/images/codorniz/pcb-iso-1600.webp" srcset="../assets/images/codorniz/pcb-iso-800.webp 800w, ../assets/images/codorniz/pcb-iso-1600.webp 1600w" sizes="(max-width:760px) 94vw, 50vw" width="1600" height="1160" loading="lazy" decoding="async" alt="Perspective render of the PCB with the terminal blocks for door, siren and sensors in front and the LTE modem at the back" data-i18n-attr="alt:cz.iso.alt"><figcaption data-i18n="cz.iso.cap">The field connectors run along two edges, each in front of its driver.</figcaption></figure>
+      <figure><img src="../assets/images/codorniz/pcb-copper-1600.webp" srcset="../assets/images/codorniz/pcb-copper-800.webp 800w, ../assets/images/codorniz/pcb-copper-1600.webp 1600w" sizes="(max-width:760px) 94vw, 50vw" width="1600" height="1160" loading="lazy" decoding="async" alt="Routing of the two outer layers, burgundy for the top and green for the bottom" data-i18n-attr="alt:cz.copper.alt"><figcaption data-i18n="cz.copper.cap">Outer layers: top in burgundy, bottom in green. Copper pours and the two inner planes are hidden.</figcaption></figure>
+    </div>
+    <dl class="spec-list pcb-specs"><div><dt data-i18n="dc.spec.mcu">Microcontroller</dt><dd>ESP32-S3-WROOM-1 N16R8</dd></div><div><dt data-i18n="cz.s.modem">Modem</dt><dd>SIMCom A7670G, LTE Cat-1</dd></div><div><dt data-i18n="cz.s.charge">Charging</dt><dd data-i18n="cz.s.chargeVal">BQ25798 with MPPT, solar panel or USB-C</dd></div><div><dt data-i18n="cz.s.batt">Battery</dt><dd data-i18n="cz.s.battVal">LiFePO4, 12 Ah. About two weeks without sun (estimate)</dd></div><div><dt data-i18n="cz.s.size">Size</dt><dd data-i18n="cz.s.sizeVal">140 × 100 mm, 323 components on 8 sheets</dd></div><div><dt data-i18n="dc.spec.checks">Checks</dt><dd data-i18n="cz.s.checksVal">0 ERC and DRC errors, 0 open connections</dd></div></dl>
+  </section>
+
+  <section class="case-section container cz-last" id="cage" aria-labelledby="cage-title">
+    <div class="section-kicker"><span data-i18n="cz.cage.kicker">CAGE AND ENCLOSURE</span><span data-i18n="cz.cage.kicker2">First proposal, December 2026</span></div>
+    <div class="editorial"><h2 id="cage-title" data-i18n="cz.cage.title">The board decides what the box looks like</h2><div>
+      <p data-i18n="cz.cage.p1">The infrared LEDs are soldered to the board and the camera hangs from a short flat cable, so the component side has to face the cage. The board is fixed to the rear cover: open it and everything is within reach.</p>
+      <p data-i18n="cz.cage.p2">I built the cage in 3D before cutting anything. It shows where the beams, the solar panel and the box go, and how the board fits inside its enclosure.</p>
+    </div></div>
+    <figure class="cz-3d" id="cage3d" data-board="../assets/images/codorniz/pcb-texture.webp">
+      <div class="cz-stage" data-c3="stage"><img class="cz-poster" src="../assets/images/codorniz/cage-1600.webp" width="1600" height="820" loading="lazy" decoding="async" alt="3D model of the cage: raised guillotine door, wire mesh, a fox-sized reference animal, and the electronics box with its solar panel at the back" data-i18n-attr="alt:cz.cage.alt"><svg data-c3="lead" aria-hidden="true"></svg><div class="cz-tags" data-c3="tags" aria-hidden="true"></div></div>
+      <div class="cz-3d-bar">
+        <p data-c3="msg" aria-live="polite"></p>
+        <div class="cz-pick" role="group" aria-label="3D model views" data-i18n-attr="aria-label:cz.views"><button type="button" data-view="jaula" aria-pressed="true" data-i18n="cz.v.cage">Cage</button><button type="button" data-view="cerrada" aria-pressed="false" data-i18n="cz.v.closed">Box</button><button type="button" data-view="abierta" aria-pressed="false" data-i18n="cz.v.open">Box open</button><button type="button" data-view="despiece" aria-pressed="false" data-i18n="cz.v.exploded">Exploded</button></div>
+      </div>
+      <figcaption data-i18n="cz.cage.cap">The box measures 240 × 200 × 85 mm and comes from the PCB. The cage size and the animal are assumptions until the real ones are defined.</figcaption>
+    </figure>
+  </section>
+
+</main><footer class="case-footer container"><span>Proyecto codorniz</span><span data-i18n="dc.footer.date">December 2026</span></footer>
+<script src="../assets/js/i18n.js?v=20261221d"></script>
+<script src="codorniz.js?v=20261221d"></script>
+<script src="jaula3d.js?v=20261221d"></script>
+</body></html>
