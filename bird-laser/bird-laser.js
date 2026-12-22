@@ -7,13 +7,12 @@
 
   /* ---------- 3D stage ---------- */
   const stage = $('.bl-stage'), canvas = $('.bl-canvas'), modes = $('.bl-modes'), readout = $('.bl-readout'), hint = $('.bl-hint');
-  const steps = $$('.bl-steps li'), out = name => $(`[data-out="${name}"]`);
+  const out = name => $(`[data-out="${name}"]`);
   const deg = v => `${v < -.5 ? '−' : v >= .5 ? '+' : ''}${Math.abs(Math.round(v))}°`;
-  let viewer = null, phase = '', firing = null;
+  let viewer = null, firing = null;
   const onState = s => {
     out('pan').textContent = deg(s.pan); out('tilt').textContent = deg(s.tilt);
     if (s.laser !== firing) { firing = s.laser; out('on').hidden = !firing; out('off').hidden = firing; readout.classList.toggle('is-firing', firing); }
-    if (s.phase !== phase) { phase = s.phase; steps.forEach(li => li.classList.toggle('is-now', li.dataset.phase === phase)); }
   };
   const setView = view => {
     if (!viewer) return;
@@ -29,45 +28,6 @@
     modes.hidden = readout.hidden = hint.hidden = false;
   }).catch(error => { canvas.hidden = true; console.warn('3D model not available:', error.message); });
   modes.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
-  $$('[data-goto]').forEach(a => a.addEventListener('click', () => setView(a.dataset.goto)));
-
-  /* ---------- How many pixels a pigeon gets ---------- */
-  const PX = .30 * 6 / .00155;                                  // bird width × focal length / pixel size (m·mm / mm)
-  const box = $('.bl-pixels'), pxCanvas = $('canvas', box), range = $('input', box), small = document.createElement('canvas');
-  const pigeon = (c, k) => {                                    // drawn in a 160 × 100 frame; the bird is 100 wide
-    c.setTransform(k, 0, 0, k, 0, 0);
-    c.fillStyle = '#E4DDCF'; c.fillRect(0, 0, 160, 100); c.fillStyle = '#B9AE9A'; c.fillRect(0, 84, 160, 16);
-    const shape = (color, d) => { c.fillStyle = color; c.fill(new Path2D(d)); };
-    shape('#B4524A', 'M83 72h3v13h6v2h-9zM93 71h3v14h6v2h-9z');
-    shape('#3B454E', 'M30 71 52 55 66 66 40 77Z');
-    shape('#77858F', 'M46 60C58 42 82 38 98 43 106 34 107 24 114 20 121 17 127 21 127 28 126 42 122 58 108 68 94 78 66 78 46 60Z');
-    shape('#3F6F60', 'M101 42C106 34 107 25 113 21 119 18 126 21 127 28 126 35 124 42 121 48 113 52 105 49 101 42Z');
-    shape('#56636D', 'M40 66C54 48 76 44 94 50 98 60 84 70 64 70 54 70 46 69 40 66Z');
-    shape('#2B333A', 'M58 66 78 52 84 53 66 68ZM72 68 88 55 92 58 80 68Z');
-    shape('#D8D2C4', 'M126 25 130 28 126 31Z'); shape('#C8602F', 'M118 25h4v4h-4z');
-  };
-  const drawPigeon = () => {
-    const m = +range.value, n = PX / m, k = n / 100;
-    small.width = Math.max(2, Math.round(160 * k)); small.height = Math.max(2, Math.round(100 * k));
-    pigeon(small.getContext('2d'), small.width / 160);
-    const c = pxCanvas.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(small, 0, 0, pxCanvas.width, pxCanvas.height);
-    $('[data-px="m"]').textContent = `${m} m`; $('[data-px="n"]').textContent = Math.round(n);
-  };
-  range.addEventListener('input', drawPigeon); drawPigeon();
-
-  /* ---------- Laser safety chain ---------- */
-  const chain = $('.bl-chain'), switches = $$('.bl-sw', chain), firstHint = $('[data-v="hint"]');
-  const updateChain = () => {
-    const on = switches.every(b => b.getAttribute('aria-pressed') === 'true');
-    chain.dataset.on = on; $('[data-v="on"]').hidden = !on; $('[data-v="off"]').hidden = on;
-    switches.forEach(b => $(`[data-w="${b.dataset.key}"]`).classList.toggle('is-on', b.getAttribute('aria-pressed') === 'true'));
-  };
-  chain.addEventListener('click', e => {
-    const b = e.target.closest('.bl-sw'); if (!b) return;
-    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-    firstHint.hidden = true; updateChain();
-  });
-  updateChain();
 
   /* ---------- Board map: component outlines from the layout, in millimetres, by schematic sheet ---------- */
   const PARTS = {
@@ -92,5 +52,5 @@
   };
   Object.entries(PARTS).forEach(([name, list]) => boxes(list, .6, hits, { 'data-block': name }));
   $('.bl-board').addEventListener('click', e => { const b = e.target.closest('[data-block]'); if (b) setBlock(b.dataset.block); });
-  setBlock('laser');
+  setBlock('fuentes');
 })();

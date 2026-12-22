@@ -911,7 +911,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   color:var(--accent)
 }
 
-/* Project in progress: dark band that leads to bird-laser/. The render uses the same green as the band. */
+/* Project in progress: dark band that leads to bird-laser/. */
 .progress-section {
   background:var(--green);
   color:#FFFFFF;
@@ -1012,28 +1012,6 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   color:#B9CEC5
 }
 
-.progress-latest {
-  margin-top:34px;
-  font-size:1rem;
-  line-height:1.6
-}
-
-.progress-latest span {
-  display:block;
-  font:400 .8125rem/1.7 var(--mono);
-  color:#A9C2B8
-}
-
-.progress-latest a {
-  text-decoration:underline;
-  text-decoration-color:#6F9388;
-  text-underline-offset:5px
-}
-
-.progress-latest a:hover {
-  text-decoration-color:#FFFFFF
-}
-
 .button.progress-cta {
   margin-top:30px;
   color:var(--text);
@@ -1064,8 +1042,7 @@ html[lang="es"] .lang-switch [data-lang="es"] {
 .progress-visual img {
   width:100%;
   height:100%;
-  object-fit:cover;
-  object-position:left center
+  object-fit:contain
 }
 
 @media(max-width:900px) {
@@ -1084,7 +1061,9 @@ html[lang="es"] .lang-switch [data-lang="es"] {
   }
   .progress-visual img {
     height:auto;
-    max-height:460px
+    max-height:520px;
+    padding:0 12px 28px;
+    box-sizing:border-box
   }
 }
 

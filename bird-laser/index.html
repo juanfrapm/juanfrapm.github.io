@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafafa">
   <title data-i18n="bl.meta.title">Laser bird deterrent — Juan Francisco Pirez</title>
-  <meta name="description" data-i18n-attr="content:bl.meta.description" content="Project log: a device for large sheds that finds birds with a camera and moves a laser dot near them. Mechanics, power and control board, laser safety, and what is still missing.">
+  <meta name="description" data-i18n-attr="content:bl.meta.description" content="Personal project: schematic, four-layer PCB, control system and mechanics of a complete electronic device, designed in KiCad and Python.">
   <link rel="canonical" href="https://juanfrapm.github.io/bird-laser/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Laser bird deterrent — project log">
-  <meta property="og:description" content="Mechanics, power and control board, and laser safety of a device in development, with a dated log and an interactive 3D model.">
+  <meta property="og:title" content="Laser bird deterrent — PCB and electronic system">
+  <meta property="og:description" content="Schematic, four-layer PCB, control system and mechanics of a complete electronic device.">
   <meta property="og:url" content="https://juanfrapm.github.io/bird-laser/">
-  <meta property="og:image" content="https://juanfrapm.github.io/assets/images/bird-laser/hero-1600.webp">
+  <meta property="og:image" content="https://juanfrapm.github.io/assets/images/bird-laser/board-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/portfolio.css?v=20261221a">
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=20261221e">
   <link rel="stylesheet" href="../digital-counter/counter.css?v=20261202b">
-  <link rel="stylesheet" href="bird-laser.css?v=20261221a">
+  <link rel="stylesheet" href="bird-laser.css?v=20261221b">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
 <header class="site-header"><div class="container header-inner">
   <a class="brand" href="../" aria-label="Juan Francisco Pirez, portfolio" data-i18n-attr="aria-label:dc.brandLabel"><span class="brand-mark"><svg class="logo" viewBox="0 0 100 79.49" aria-hidden="true" focusable="false"><path d="M50.000,0.000 L50.000,27.246 A33.392,27.246 0 0 1 16.608,0.000 Z M0.000,27.246 L49.823,27.246 A66.785,53.960 0 0 1 0.000,79.436 Z M100.000,52.246 L50.177,52.246 A66.785,53.960 0 0 1 100.000,0.055 Z M50.000,79.492 L50.000,52.246 A33.392,27.246 0 0 1 83.392,79.492 Z" fill="currentColor"/></svg></span><span class="brand-label" data-i18n="brand.label">Electronics<br>Engineer</span></a>
   <div class="header-actions">
-    <nav class="case-nav" aria-label="Project sections" data-i18n-attr="aria-label:dc.nav.label"><a href="../#in-progress" data-i18n="bl.nav.home">Home</a><a href="#status" data-i18n="bl.nav.status">Status</a><a href="#log" data-i18n="bl.nav.log">Log</a><a href="#missing" data-i18n="bl.nav.missing">To do</a></nav>
+    <nav class="case-nav" aria-label="Project sections" data-i18n-attr="aria-label:dc.nav.label"><a href="../#in-progress" data-i18n="bl.nav.home">Home</a><a href="#board">PCB</a><a href="#system" data-i18n="bl.nav.system">System</a><a href="#stages" data-i18n="bl.nav.stages">Stages</a></nav>
     <button class="lang-switch" type="button" aria-label="Ver en español" lang="es"><span data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang="es">ES</span></button>
   </div>
 </div></header>
@@ -34,9 +34,9 @@
 
   <!-- ============ HERO + 3D MODEL ============ -->
   <section class="case-hero container" aria-labelledby="case-title">
-    <div class="case-topline"><p class="eyebrow" data-i18n="bl.eyebrow">Personal project · Mechanics, electronics and control</p><span class="status-label" data-i18n="bl.status">In progress</span></div>
+    <div class="case-topline"><p class="eyebrow" data-i18n="bl.eyebrow">Personal project · PCB, electronics and control</p><span class="status-label" data-i18n="bl.status">In progress</span></div>
     <div class="case-intro compact bl-intro"><h1 id="case-title" data-i18n="bl.title">Laser bird deterrent</h1>
-      <div class="intro-note"><p data-i18n="bl.intro">The idea: a camera finds the birds inside a large shed, and a green laser dot moved close to them makes them leave. I am designing the whole device, from the mechanics to the control board. This page follows the project as it goes, with what I changed along the way and what is still missing.</p></div>
+      <div class="intro-note"><p data-i18n="bl.intro">A personal project in which I develop a complete electronic device: schematic, four-layer PCB, control system and mechanics. It uses a camera and a laser to drive birds out of large sheds.</p></div>
     </div>
   </section>
 
@@ -63,130 +63,26 @@
     </div>
   </section>
 
-  <section class="container bl-how" aria-label="How it works" data-i18n-attr="aria-label:bl.how.label">
-    <ol class="bl-steps">
-      <li data-phase="turn"><b data-i18n="bl.how.s1">Turn</b><p data-i18n="bl.how.p1">The head goes from zone to zone and then back the same way. It never makes a full turn, because the cables coil around the axis.</p></li>
-      <li data-phase="look"><b data-i18n="bl.how.s2">Stop and look</b><p data-i18n="bl.how.p2">It waits about a second for the image to settle and looks for movement.</p></li>
-      <li data-phase="aim"><b data-i18n="bl.how.s3">Aim</b><p data-i18n="bl.how.p3">If there is a bird, the head turns until the bird is where the laser points.</p></li>
-      <li data-phase="laser"><b data-i18n="bl.how.s4">Move the dot</b><p data-i18n="bl.how.p4">The dot moves around the bird. It doesn't have to hit it: seeing it come closer should be enough.</p></li>
-    </ol>
-    <p class="bl-caption" data-i18n="bl.how.cap">The model is the project's own CAD. The movement shows the behaviour I am aiming for: the software isn't written yet.</p>
+  <section class="container bl-how" aria-label="Project summary" data-i18n-attr="aria-label:bl.how.label">
+    <p class="bl-caption" data-i18n="bl.how.cap">3D model taken from the project's CAD. The movement is a simulation.</p>
     <dl class="project-facts">
-      <div><dt data-i18n="dc.facts.work">My work</dt><dd data-i18n="bl.facts.work">Mechanics, schematic, PCB, system design</dd></div>
+      <div><dt data-i18n="dc.facts.work">My work</dt><dd data-i18n="bl.facts.work">Schematic, PCB, system architecture, mechanics</dd></div>
       <div><dt data-i18n="bl.facts.parts">Main parts</dt><dd data-i18n="bl.facts.partsVal">Raspberry Pi 5, STM32G431, two ST3215 servos, 520 nm laser</dd></div>
-      <div><dt data-i18n="dc.facts.tools">Tools</dt><dd>build123d, KiCad, Python</dd></div>
-      <div><dt data-i18n="dc.facts.stage">Stage</dt><dd data-i18n="bl.facts.stage">Designed, not built yet</dd></div>
+      <div><dt data-i18n="dc.facts.tools">Tools</dt><dd>KiCad, Freerouting, Python, build123d</dd></div>
+      <div><dt data-i18n="dc.facts.stage">Stage</dt><dd data-i18n="bl.facts.stage">Designed, preparing manufacturing</dd></div>
     </dl>
   </section>
-
-  <!-- ============ STATUS ============
-       Each stage is one <li>. Change its class (done / next / todo) and its label when it moves on.
-       The home page repeats a short version of this list in #in-progress. -->
-  <section class="case-section container" id="status" aria-labelledby="status-title">
-    <div class="section-kicker"><span data-i18n="bl.st.kicker">STATUS</span><span data-i18n="bl.st.date">14 December 2026</span></div>
-    <div class="editorial"><h2 id="status-title" data-i18n="bl.st.title">Where it stands</h2><p data-i18n="bl.st.lead">The mechanics and the board are designed and pass the software checks. Nothing has been manufactured, so the figures on this page come from calculations, datasheets and the CAD, not from measurements.</p></div>
-    <ol class="bl-track">
-      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.mech">Mechanics</h3><p data-i18n="bl.st.mechP">Every part modelled. No collisions across the whole pan and tilt range.</p></li>
-      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.sch">Schematic</h3><p data-i18n="bl.st.schP">Revision B, five sheets. The electrical check gives no errors.</p></li>
-      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.pcb">Board layout</h3><p data-i18n="bl.st.pcbP">Four layers, fully routed. The design rules check gives no errors.</p></li>
-      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.rev">Design review</h3><p data-i18n="bl.st.revP">Documents, board and datasheets compared. Five things to solve.</p></li>
-      <li class="next"><span class="bl-state" data-i18n="bl.next">Next</span><h3 data-i18n="bl.st.fab">Manufacturing files</h3><p data-i18n="bl.st.fabP">They wait for those five points.</p></li>
-      <li class="todo"><span class="bl-state" data-i18n="bl.todo">Not started</span><h3 data-i18n="bl.st.fw">STM32 firmware</h3><p data-i18n="bl.st.fwP">Specified: messages, limits and what to do when something fails.</p></li>
-      <li class="todo"><span class="bl-state" data-i18n="bl.todo">Not started</span><h3 data-i18n="bl.st.vis">Computer vision</h3><p data-i18n="bl.st.visP">Finding birds and people from the Raspberry Pi.</p></li>
-      <li class="todo"><span class="bl-state" data-i18n="bl.todo">Not started</span><h3 data-i18n="bl.st.test">Prototype and tests</h3><p data-i18n="bl.st.testP">Heat, power cuts, cable life and, above all, birds.</p></li>
-    </ol>
-  </section>
-
-  <!-- ============ LOG ============
-       To add an entry, copy an <article class="bl-entry"> to the end of the list, and add its
-       bl.log.* keys in Spanish to assets/js/i18n.js. -->
-  <section class="case-section container" id="log" aria-labelledby="log-title">
-    <div class="section-kicker"><span data-i18n="bl.log.kicker">LOG</span><span data-i18n="bl.log.kicker2">December 2026</span></div>
-    <div class="editorial"><h2 id="log-title" data-i18n="bl.log.title">What changed, and why</h2><p data-i18n="bl.log.lead">The device looks little like the first idea. These are the decisions that moved it.</p></div>
-    <div class="bl-log">
-      <article class="bl-entry">
-        <time datetime="2026-12-06" data-i18n="bl.log.d1">6 Dec</time>
-        <div class="bl-entry-text"><h3 data-i18n="bl.log.t1">A fixed camera in the vegetable garden</h3>
-          <p data-i18n="bl.log.p1a">The first plan was for outdoors: a wide-angle camera that never moves, a small laser on two hobby servos and a Raspberry Pi 5.</p>
-          <p data-i18n="bl.log.p1b">Then I looked at covering 300 or 400 metres, and the numbers didn't work. At that distance a pigeon is two or three pixels wide, and a hobby servo can't point that finely either.</p></div>
-        <figure class="bl-entry-fig bl-pixels">
-          <canvas width="480" height="300" role="img" aria-label="A pigeon as the camera would see it at the chosen distance" data-i18n-attr="aria-label:bl.px.alt"></canvas>
-          <div class="bl-px-row"><label for="px-range" data-i18n="bl.px.label">Distance to the pigeon</label><output for="px-range"><b data-px="m">400 m</b> · <span data-px="n">3</span> <span data-i18n="bl.px.unit">pixels wide</span></output></div>
-          <input id="px-range" type="range" min="10" max="400" step="10" value="400">
-          <figcaption data-i18n="bl.px.cap">Calculated for a 30 cm bird and the current camera: 6 mm lens, 1.55 µm pixels.</figcaption>
-        </figure>
-      </article>
-      <article class="bl-entry">
-        <time datetime="2026-12-09" data-i18n="bl.log.d2">9 Dec</time>
-        <div class="bl-entry-text"><h3 data-i18n="bl.log.t2">Indoors, with the camera on the moving head</h3>
-          <p data-i18n="bl.log.p2a">I narrowed it down to sheds of up to 100 or 150 metres. The camera and the laser now travel together on a head that turns almost 360°, so a single camera covers the whole place.</p>
-          <p data-i18n="bl.log.p2b">It has to run for years among dust and heat. The hobby servos gave way to ST3215 bus servos, with metal gears and a magnetic encoder, and the autofocus camera to one with a fixed lens.</p></div>
-        <figure class="bl-entry-fig bl-line"><img src="../assets/images/bird-laser/concept.svg" alt="Line drawing of the first volume study: a box with a round module and a head on top" data-i18n-attr="alt:bl.log.alt2" width="480" height="427" loading="lazy"><figcaption data-i18n="bl.log.cap2">First volume study, to check reach and field of view.</figcaption></figure>
-      </article>
-      <article class="bl-entry">
-        <time datetime="2026-12-10" data-i18n="bl.log.d3">10 Dec</time>
-        <div class="bl-entry-text"><h3 data-i18n="bl.log.t3">Detailed parts, and a second processor</h3>
-          <p data-i18n="bl.log.p3a">The central column stays still and a bell turns around it, with the cables coiled in a spiral channel. That avoids a slip ring, whose contacts wear out. A mechanical stop limits the turn to ±176°.</p>
-          <p data-i18n="bl.log.p3b">The Raspberry Pi is no longer the only one in charge. It runs Linux and can hang, so an STM32 on my own board will move the servos, enforce the limits and keep an eye on the Pi.</p></div>
-        <figure class="bl-entry-fig"><img src="../assets/images/bird-laser/exploded-v1-720.webp" alt="Exploded render with the case, lid, fixed column, servo, bell and the head with the camera" data-i18n-attr="alt:bl.log.alt3" width="720" height="900" loading="lazy"><figcaption data-i18n="bl.log.cap3">Exploded view with the first version of the case.</figcaption></figure>
-      </article>
-      <article class="bl-entry">
-        <time datetime="2026-12-11" data-i18n="bl.log.d4">11 Dec</time>
-        <div class="bl-entry-text"><h3 data-i18n="bl.log.t4">The board, laid out twice</h3>
-          <p data-i18n="bl.log.p4a">I didn't like the first layout: the small parts had ended up piled in the middle. I redid it block by block, with each one lined up next to the pin it serves. Without the test points, the board went from 100 × 80 to 92 × 70 mm.</p>
-          <p data-i18n="bl.log.p4b">The schematic and the layout are generated with Python scripts. Freerouting traced most of the connections; the power ones were laid out by hand.</p></div>
-        <figure class="bl-entry-fig"><img src="../assets/images/bird-laser/board-800.webp" srcset="../assets/images/bird-laser/board-800.webp 800w, ../assets/images/bird-laser/board-1600.webp 1600w" sizes="(max-width:900px) 92vw, 560px" alt="Render of the board with green terminal blocks, two blue capacitors and the ribbon connector" data-i18n-attr="alt:bl.log.alt4" width="800" height="533" loading="lazy"><figcaption data-i18n="bl.log.cap4">Render of revision A.</figcaption></figure>
-      </article>
-      <article class="bl-entry bl-entry-plain">
-        <time datetime="2026-12-12" data-i18n="bl.log.d5">12 Dec</time>
-        <div class="bl-entry-text"><h3 data-i18n="bl.log.t5">Looking for my own mistakes</h3>
-          <p data-i18n="bl.log.p5">I wrote the technical documentation of the circuit and compared it with the schematic, the board and the datasheets. Five things came up that have to be solved before ordering the boards.</p>
-          <a class="text-link" href="#missing" data-i18n="bl.log.a5">See the five</a></div>
-      </article>
-      <article class="bl-entry">
-        <time datetime="2026-12-14" data-i18n="bl.log.d6">14 Dec</time>
-        <div class="bl-entry-text"><h3 data-i18n="bl.log.t6">A smaller case, sized around the plugs</h3>
-          <p data-i18n="bl.log.p6a">The first case was a generic box. For the new one I started from the room that each plug and each cable bend needs, and it went from 2.43 to 1.56 litres. The Pi and the board sit in line, with a fan at each end.</p>
-          <p data-i18n="bl.log.p6b">There is also a sealed version with no fans, for sheds with animals or a lot of dust.</p>
-          <a class="text-link" href="#model" data-goto="inside" data-i18n="bl.log.a6">Look inside in 3D</a></div>
-        <figure class="bl-entry-fig bl-line">
-          <svg class="bl-cases" viewBox="0 0 400 300" role="img" aria-label="Both cases seen from above at the same scale: before, 222 by 146 by 75 mm; now, 110 by 268 by 53 mm" data-i18n-attr="aria-label:bl.log.alt6">
-            <rect x="22" y="78" width="222" height="146" class="old"/><rect x="22" y="78" width="222" height="146" class="hatch"/>
-            <rect x="268" y="17" width="110" height="268" class="new"/>
-            <g class="chips"><rect x="281" y="49" width="70" height="92"/><rect x="295" y="163" width="56" height="85"/></g>
-            <text x="133" y="146" data-i18n="bl.log.before">Before</text><text x="133" y="168" class="m" data-i18n="bl.log.vol1">2.43 L</text>
-            <text x="316" y="91" class="w">PCB</text><text x="323" y="201" class="w">Pi 5</text><text x="316" y="38" class="n" data-i18n="bl.log.vol2">1.56 L</text><text x="323" y="272" class="n" data-i18n="bl.log.now">Now</text>
-          </svg>
-          <figcaption data-i18n="bl.log.cap6">Seen from above, at the same scale. The new one is also lower: 53 mm instead of 75.</figcaption>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ LASER SAFETY ============ -->
-  <section class="interface-band bl-safety" id="safety" aria-labelledby="safety-title"><div class="container">
-    <div class="section-kicker"><span data-i18n="bl.sf.kicker">LASER SAFETY</span><span data-i18n="bl.sf.kicker2">Class 2, 520 nm, 1 mW</span></div>
-    <div class="editorial"><h2 id="safety-title" data-i18n="bl.sf.title">Four permissions to turn on one milliwatt</h2><div>
-      <p data-i18n="bl.sf.p1">There can be people in the shed, so the laser is off unless everything says otherwise. Four separate signals meet at a logic gate. If one is missing, the circuit cuts the laser's supply, whatever the software is doing.</p>
-      <p data-i18n="bl.sf.p2">The last barrier is mechanical. With people around, the lower tilt stop is set to 0°, and the beam never goes below the height of the device.</p></div></div>
-    <div class="bl-chain" data-on="false">
-      <div class="bl-inputs">
-        <button type="button" class="bl-sw" aria-pressed="true" data-key="beat"><span class="bl-knob" aria-hidden="true"></span><span class="bl-sw-text"><b data-i18n="bl.sf.k1">STM32 heartbeat</b><small data-s="on" data-i18n="bl.sf.k1on">The program is running</small><small data-s="off" data-i18n="bl.sf.k1off">The program hung</small></span></button>
-        <button type="button" class="bl-sw" aria-pressed="true" data-key="pi"><span class="bl-knob" aria-hidden="true"></span><span class="bl-sw-text"><b data-i18n="bl.sf.k2">Permission from the Pi</b><small data-s="on" data-i18n="bl.sf.k2on">Nobody in the image</small><small data-s="off" data-i18n="bl.sf.k2off">Person detected</small></span></button>
-        <button type="button" class="bl-sw" aria-pressed="false" data-key="arm"><span class="bl-knob" aria-hidden="true"></span><span class="bl-sw-text"><b data-i18n="bl.sf.k3">Arming jumper</b><small data-s="on" data-i18n="bl.sf.k3on">In place</small><small data-s="off" data-i18n="bl.sf.k3off">Removed for maintenance</small></span></button>
-        <button type="button" class="bl-sw" aria-pressed="true" data-key="loop"><span class="bl-knob" aria-hidden="true"></span><span class="bl-sw-text"><b data-i18n="bl.sf.k4">External loop</b><small data-s="on" data-i18n="bl.sf.k4on">Closed</small><small data-s="off" data-i18n="bl.sf.k4off">Stop button pressed</small></span></button>
-      </div>
-      <div class="bl-wires" aria-hidden="true"><i data-w="beat"><svg viewBox="0 0 120 24" preserveAspectRatio="none"><path class="pulse" d="M-40 20h10V4h10v16h10V4h10v16h10V4h10v16h10V4h10v16h10V4h10v16h10V4h10v16h10V4h10v16h10V4h10v16h10"/><path class="flat" d="M0 20H120"/></svg></i><i data-w="pi"></i><i data-w="arm"></i><i data-w="loop"></i></div>
-      <div class="bl-gate" aria-hidden="true"><b>&amp;</b><span data-i18n="bl.sf.gate">all four</span></div>
-      <div class="bl-out"><span class="bl-beam" aria-hidden="true"></span><p class="bl-verdict" role="status"><b data-v="on" data-i18n="bl.sf.on" hidden>Laser enabled</b><b data-v="off" data-i18n="bl.sf.off">Laser blocked</b><span data-v="hint" data-i18n="bl.sf.hint">The jumper is missing. Put it in place.</span></p></div>
-    </div>
-    <p class="note bl-note" data-i18n="bl.sf.note">The heartbeat is a signal that has to keep changing. A program that hangs can leave a pin high forever, but it can't produce edges. By design, about 150 ms without them is enough to cut the laser.</p>
-  </div></section>
 
   <!-- ============ BOARD ============ -->
   <section class="case-section container" id="board" aria-labelledby="board-title">
     <div class="section-kicker"><span data-i18n="bl.pcb.kicker">POWER AND CONTROL BOARD</span><span data-i18n="bl.pcb.kicker2">Revision A, routed in KiCad</span></div>
-    <div class="editorial"><h2 id="board-title" data-i18n="bl.pcb.title">One board for power, motion and safety</h2><p data-i18n="bl.pcb.lead">It takes 12 V and delivers protected 12 V for the servos, 5 V for the Raspberry Pi and 3.3 V for the logic. All the components are on the same side. Each block below is one sheet of the schematic.</p></div>
+    <div class="editorial"><h2 id="board-title" data-i18n="bl.pcb.title">Four-layer power and control board</h2><p data-i18n="bl.pcb.lead">I designed the schematic, selected the components and developed the board in KiCad. In 92 × 70 mm it combines the 12 V input, a 5 V and 6 A switching converter, the servo supply, an STM32 and the laser control.</p></div>
+    <div class="bl-trio">
+      <figure><img src="../assets/images/bird-laser/schematic.webp" width="970" height="739" loading="lazy" alt="Detail of the schematic with the LM61460-Q1 converter and the electronic fuse of the Raspberry Pi" data-i18n-attr="alt:bl.t1.alt"><figcaption><b data-i18n="bl.t1">Schematic</b><span data-i18n="bl.t1p">Five sheets, one per function. Detail of the 5&nbsp;V supply.</span></figcaption></figure>
+      <figure><img src="../assets/images/bird-laser/copper-top.webp" width="960" height="730" loading="lazy" alt="Copper of the top layer, with wide power areas and fine signal tracks" data-i18n-attr="alt:bl.t2.alt"><figcaption><b data-i18n="bl.t2">Routing</b><span data-i18n="bl.t2p">Top layer, with copper areas for power and ground.</span></figcaption></figure>
+      <figure><img src="../assets/images/bird-laser/board-800.webp" srcset="../assets/images/bird-laser/board-800.webp 800w, ../assets/images/bird-laser/board-1600.webp 1600w" sizes="(max-width:760px) 100vw, 380px" width="800" height="533" loading="lazy" alt="Render of the board with its components" data-i18n-attr="alt:bl.t3.alt"><figcaption><b data-i18n="bl.t3">Board</b><span data-i18n="bl.t3p">3D render of revision A, with all its components.</span></figcaption></figure>
+    </div>
+    <h3 class="bl-sub" data-i18n="bl.pcb.sub">What each block does</h3>
     <div class="bl-board">
       <div class="bl-board-view"><img src="../assets/images/bird-laser/board-top.webp" alt="Top view of the board" data-i18n-attr="alt:bl.pcb.alt" width="722" height="549" loading="lazy"><svg viewBox="0 0 92 70" aria-hidden="true" preserveAspectRatio="none"></svg></div>
       <div class="bl-board-side">
@@ -194,45 +90,65 @@
           <button type="button" data-block="entrada" aria-pressed="false" data-i18n="bl.b1">Input</button><button type="button" data-block="fuentes" aria-pressed="false" data-i18n="bl.b2">Supplies</button><button type="button" data-block="servos" aria-pressed="false" data-i18n="bl.b3">Servos</button><button type="button" data-block="mcu" aria-pressed="false" data-i18n="bl.b4">Microcontroller</button><button type="button" data-block="laser" aria-pressed="true" data-i18n="bl.b5">Laser</button>
         </div>
         <div class="bl-block-text" aria-live="polite">
-          <p data-text="entrada" data-i18n="bl.b1p" hidden>It has to survive a cable connected backwards and spikes on the 12 V line. Instead of a normal diode, which would lose about 4 W, there is a MOSFET acting as an ideal diode that loses about 0.2 W.</p>
-          <p data-text="fuentes" data-i18n="bl.b2p" hidden>An LM61460-Q1 converter lowers 12 V to 5 V, up to 6 A. It's the riskiest part to lay out, so next to it there is room to solder a ready-made Pololu module as plan B.</p>
-          <p data-text="servos" data-i18n="bl.b3p" hidden>An electronic fuse limits the current to 4.5 A and cuts off if the supply goes out of range. The servos start without power: nothing moves until the microcontroller takes control.</p>
-          <p data-text="mcu" data-i18n="bl.b4p" hidden>An STM32G431 for the motion, the limits and the measurements. It can cut the Pi's power if the Pi stops responding, and the Pi can reprogram it without opening the case.</p>
-          <p data-text="laser" data-i18n="bl.b5p">The four-permission chain ends in two switches in series: one cuts the 5 V and the other cuts the ground. If one of them fails and stays closed, the other can still turn the laser off.</p>
+          <p data-text="entrada" data-i18n="bl.b1p" hidden>Protection against reverse polarity and voltage spikes. A MOSFET works as an ideal diode and brings the loss down from about 4 W to 0.2 W.</p>
+          <p data-text="fuentes" data-i18n="bl.b2p" hidden>LM61460-Q1 switching converter, from 12 V to 5 V and up to 6 A, and a 3.3 V regulator for the logic.</p>
+          <p data-text="servos" data-i18n="bl.b3p" hidden>Electronic fuse with a 4.5 A limit, current measurement and a 1 Mbps serial bus.</p>
+          <p data-text="mcu" data-i18n="bl.b4p" hidden>STM32G431 for motion control, measurements and communication with the Raspberry Pi, which can also reprogram it.</p>
+          <p data-text="laser" data-i18n="bl.b5p">Hardware interlock: the laser only receives power if every safety signal is present, whatever the software does.</p>
         </div>
         <dl class="spec-list">
           <div><dt data-i18n="bl.sp.size">Size</dt><dd>92 × 70 mm</dd></div>
           <div><dt data-i18n="bl.sp.layers">Layers</dt><dd>4</dd></div>
           <div><dt data-i18n="bl.sp.parts">Components</dt><dd>166</dd></div>
           <div><dt data-i18n="bl.sp.vias">Vias</dt><dd>427</dd></div>
-          <div><dt data-i18n="bl.sp.power">Worst-case input</dt><dd data-i18n="bl.sp.powerVal">12 V, about 7 A (calculated)</dd></div>
+          <div><dt data-i18n="bl.sp.checks">Design checks</dt><dd data-i18n="bl.sp.checksVal">ERC and DRC, no errors</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- ============ WHAT IS MISSING ============ -->
-  <section class="status-section" id="missing" aria-labelledby="missing-title"><div class="container">
-    <p class="eyebrow" data-i18n="bl.ms.eyebrow">Before ordering the boards</p>
-    <h2 class="status-title" id="missing-title" data-i18n="bl.ms.title">What is still missing</h2>
-    <div class="status-table bl-missing">
-      <div><h3 data-i18n="bl.ms.t1">The laser warning is wrong</h3><p data-i18n="bl.ms.p1">The board says class 3R, and the laser I chose is class 2, 1 mW. The text has to be corrected.</p></div>
-      <div><h3 data-i18n="bl.ms.t2">The heartbeat is too slow</h3><p data-i18n="bl.ms.p2">As specified, there would be a rising edge every 200 ms, and the timer cuts at 150. It fails on the safe side, but the laser would flicker. Changing the signal every 25 ms solves it without touching the board.</p></div>
-      <div><h3 data-i18n="bl.ms.t3">Thin tracks on thick copper</h3><p data-i18n="bl.ms.p3">There are 0.15 mm tracks and the plan asks for 2 oz copper, a combination that not every manufacturer accepts. Either I find one that does, or I go down to 1 oz and recalculate the heating.</p></div>
-      <div><h3 data-i18n="bl.ms.t4">The 5 V arrive a little low</h3><p data-i18n="bl.ms.p4">At the maximum of 5 A, the Pi would get about 4.87 V, and I want at least 4.9. Changing one resistor raises the output to 5.12 V.</p></div>
-      <div><h3 data-i18n="bl.ms.t5">The servo protection acts too late</h3><p data-i18n="bl.ms.p5">It cuts at 13.6 V and the servos are rated up to 12.6. I have to measure the real supply before deciding what to change.</p></div>
-    </div>
-    <h3 class="bl-then" data-i18n="bl.ms.then">And then</h3>
-    <ol class="bl-next">
-      <li data-i18n="bl.ms.n1">Order five boards and assemble two first.</li>
-      <li data-i18n="bl.ms.n2">Start the firmware on a development board, without waiting for mine.</li>
-      <li data-i18n="bl.ms.n3">Print the head and check that everything fits.</li>
-      <li data-i18n="bl.ms.n4">Train and test the detection of birds and people.</li>
-    </ol>
+  <!-- ============ SYSTEM ============ -->
+  <section class="interface-band bl-system" id="system" aria-labelledby="system-title"><div class="container">
+    <div class="section-kicker"><span data-i18n="bl.sy.kicker">ELECTRONIC SYSTEM</span><span class="bl-legend"><i class="p"></i><span data-i18n="bl.sy.lgP">Power</span><i class="d"></i><span data-i18n="bl.sy.lgD">Data and control</span></span></div>
+    <div class="editorial"><h2 id="system-title" data-i18n="bl.sy.title">How the parts work together</h2><p data-i18n="bl.sy.lead">The Raspberry Pi processes the image and the STM32 handles motion and safety in real time. The board powers and protects everything from a single 12 V input.</p></div>
+    <div class="bl-sys"><svg class="bl-sys-wide" viewBox="0 0 1080 430" role="img" aria-label="Block diagram: the board protects the 12 V input, generates 5 V, powers and controls the servos, talks to the Raspberry Pi and enables the laser" data-i18n-attr="aria-label:bl.sy.alt" focusable="false"><defs><marker id="wp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#6C151E"/></marker><marker id="wd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#0F3D3A"/></marker></defs>
+<rect class="board" x="205" y="22" width="565" height="396"/><text class="bt" x="222" y="46" data-i18n="bl.sy.board">Control board</text>
+<path class="p" d="M146 105H232" marker-end="url(#wp)"/><path class="p" d="M390 105H578" marker-end="url(#wp)"/><path class="p" d="M312 140V318" marker-end="url(#wp)"/><path class="p" d="M390 355H578" marker-end="url(#wp)"/><path class="p" d="M742 90H868" marker-end="url(#wp)"/><path class="p" d="M742 355H868" marker-end="url(#wp)"/>
+<path class="d" d="M660 252V318" marker-end="url(#wd)"/><path class="gap" d="M640 285H680"/><path class="p" d="M480 355V285H815V240H868" marker-end="url(#wp)"/><circle cx="480" cy="355" r="4" class="dot"/>
+<path class="d" d="M742 205H790V122H868" marker-end="url(#wd)"/><path class="d" d="M742 222H868" marker-end="url(#wd)" marker-start="url(#wd)"/>
+<text class="l" x="484" y="95" text-anchor="middle">12 V</text><text class="l" x="324" y="234" text-anchor="start">12 V</text><text class="l" x="535" y="345" text-anchor="middle">5 V</text><text class="l" x="560" y="275" text-anchor="middle">5 V</text><text class="l" x="800" y="166" text-anchor="start">1 Mbps</text><text class="l" x="842" y="212" text-anchor="middle">UART</text>
+<g class="ext"><rect x="6" y="70" width="140" height="70"/><text class="n" x="76" y="110" data-i18n="bl.sy.src">12 V supply</text></g><g class=""><rect x="234" y="70" width="156" height="70"/><text class="n" x="312" y="102" data-i18n="bl.sy.prot">Protection</text><text class="s" x="312" y="120" data-i18n="bl.sy.prot2">input</text></g><g class=""><rect x="234" y="320" width="156" height="70"/><text class="n" x="312" y="352" data-i18n="bl.sy.conv">Converter</text><text class="s" x="312" y="370" data-i18n="bl.sy.conv2">5 V, 6 A</text></g><g class=""><rect x="580" y="70" width="162" height="70"/><text class="n" x="661" y="102" data-i18n="bl.sy.ef">eFuse</text><text class="s" x="661" y="120" data-i18n="bl.sy.ef2">4.5 A</text></g><g class="main"><rect x="580" y="182" width="162" height="70"/><text class="n" x="661" y="214">STM32G431</text><text class="s" x="661" y="232" data-i18n="bl.sy.mcu2">motion control</text></g><g class=""><rect x="580" y="320" width="162" height="70"/><text class="n" x="661" y="352" data-i18n="bl.sy.lk">Interlock</text><text class="s" x="661" y="370" data-i18n="bl.sy.lk2">laser safety</text></g><g class="ext"><rect x="870" y="70" width="204" height="70"/><text class="n" x="972" y="102" data-i18n="bl.sy.sv">2 servos</text><text class="s" x="972" y="120">ST3215</text></g><g class="ext"><rect x="870" y="196" width="204" height="70"/><text class="n" x="972" y="228">Raspberry Pi 5</text><text class="s" x="972" y="246" data-i18n="bl.sy.pi2">camera and vision</text></g><g class="ext"><rect x="870" y="320" width="204" height="70"/><text class="n" x="972" y="352" data-i18n="bl.sy.la">Laser</text><text class="s" x="972" y="370">520 nm</text></g>
+</svg>
+<svg class="bl-sys-tall" viewBox="0 0 350 500" role="img" aria-label="Block diagram: the board protects the 12 V input, generates 5 V, powers and controls the servos, talks to the Raspberry Pi and enables the laser" data-i18n-attr="aria-label:bl.sy.alt" focusable="false"><defs><marker id="tp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#6C151E"/></marker><marker id="td" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#0F3D3A"/></marker></defs>
+<rect class="board" x="1" y="66" width="348" height="312"/><text class="bt" x="175" y="86" text-anchor="middle" data-i18n="bl.sy.board">Control board</text>
+<path class="p" d="M46 42V98" marker-end="url(#tp)"/><path class="p" d="M46 152V304" marker-end="url(#tp)"/><path class="p" d="M92 126H244" marker-end="url(#tp)"/><path class="p" d="M297 152V304" marker-end="url(#tp)"/><path class="p" d="M32 358V436" marker-end="url(#tp)"/><path class="p" d="M297 358V436" marker-end="url(#tp)"/>
+<path class="d" d="M198 332H244" marker-end="url(#td)"/><path class="gap" d="M221 322V342"/><path class="p" d="M297 215H221V408H200V436" marker-end="url(#tp)"/><circle cx="297" cy="215" r="4" class="dot"/>
+<path class="d" d="M124 358V398H62V436" marker-end="url(#td)"/><path class="d" d="M160 358V436" marker-end="url(#td)" marker-start="url(#td)"/>
+<text class="l" x="56" y="60" text-anchor="start">12 V</text><text class="l" x="56" y="232" text-anchor="start">12 V</text><text class="l" x="168" y="117" text-anchor="middle">12 V</text><text class="l" x="307" y="268" text-anchor="start">5 V</text><text class="l" x="240" y="206" text-anchor="middle">5 V</text><text class="l" x="93" y="391" text-anchor="middle">1 Mbps</text><text class="l" x="154" y="420" text-anchor="end">UART</text>
+<g class="ext"><rect x="2" y="2" width="106" height="40"/><text class="n" x="55" y="27" data-i18n="bl.sy.src">12 V supply</text></g><g class=""><rect x="2" y="100" width="90" height="52"/><text class="n" x="47" y="123" data-i18n="bl.sy.prot">Protection</text><text class="s" x="47" y="141" data-i18n="bl.sy.prot2">input</text></g><g class=""><rect x="246" y="100" width="102" height="52"/><text class="n" x="297" y="123" data-i18n="bl.sy.conv">Converter</text><text class="s" x="297" y="141" data-i18n="bl.sy.conv2">5 V, 6 A</text></g><g class=""><rect x="2" y="306" width="90" height="52"/><text class="n" x="47" y="329" data-i18n="bl.sy.ef">eFuse</text><text class="s" x="47" y="347" data-i18n="bl.sy.ef2">4.5 A</text></g><g class="main"><rect x="104" y="306" width="94" height="52"/><text class="n" x="151" y="329">STM32G431</text><text class="s" x="151" y="347" data-i18n="bl.sy.mcu2">motion control</text></g><g class=""><rect x="246" y="306" width="102" height="52"/><text class="n" x="297" y="329" data-i18n="bl.sy.lk">Interlock</text><text class="s" x="297" y="347" data-i18n="bl.sy.lk2">laser safety</text></g><g class="ext"><rect x="2" y="438" width="90" height="56"/><text class="n" x="47" y="463" data-i18n="bl.sy.sv">2 servos</text><text class="s" x="47" y="481">ST3215</text></g><g class="ext"><rect x="104" y="438" width="112" height="56"/><text class="n" x="160" y="463">Raspberry Pi 5</text><text class="s" x="160" y="481" data-i18n="bl.sy.pi2">camera and vision</text></g><g class="ext"><rect x="246" y="438" width="102" height="56"/><text class="n" x="297" y="463" data-i18n="bl.sy.la">Laser</text><text class="s" x="297" y="481">520 nm</text></g>
+</svg></div>
   </div></section>
 
+  <!-- ============ STAGES ============
+       To update a stage, change the class (done / next / todo) and the text and key of .bl-state to match.
+       The home page repeats a short version of this list in #in-progress. -->
+  <section class="case-section container" id="stages" aria-labelledby="stages-title">
+    <div class="section-kicker"><span data-i18n="bl.st.kicker">PROJECT DEVELOPMENT</span><span data-i18n="dc.footer.date">December 2026</span></div>
+    <div class="editorial"><h2 id="stages-title" data-i18n="bl.st.title">From the requirements to the prototype</h2><p data-i18n="bl.st.lead">I take the project through every stage. The design is done, and I am preparing it for manufacturing.</p></div>
+    <ol class="bl-track">
+      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.req">Requirements</h3><p data-i18n="bl.st.reqP">Range, operating conditions and choice of technology.</p></li>
+      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.mech">Mechanics</h3><p data-i18n="bl.st.mechP">Two-axis head and case, modelled in 3D.</p></li>
+      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.sch">Schematic</h3><p data-i18n="bl.st.schP">Five sheets and 166 components.</p></li>
+      <li class="done"><span class="bl-state" data-i18n="bl.done">Done</span><h3 data-i18n="bl.st.pcb">PCB</h3><p data-i18n="bl.st.pcbP">Placement, four-layer routing and design review.</p></li>
+      <li class="next"><span class="bl-state" data-i18n="bl.next">Next</span><h3 data-i18n="bl.st.fab">Manufacturing</h3><p data-i18n="bl.st.fabP">Production files and assembly of the first boards.</p></li>
+      <li class="todo"><span class="bl-state" data-i18n="bl.todo">Later</span><h3 data-i18n="bl.st.fw">Firmware</h3><p data-i18n="bl.st.fwP">Motion control and safety on the STM32.</p></li>
+      <li class="todo"><span class="bl-state" data-i18n="bl.todo">Later</span><h3 data-i18n="bl.st.vis">Computer vision</h3><p data-i18n="bl.st.visP">Detection on the Raspberry Pi.</p></li>
+      <li class="todo"><span class="bl-state" data-i18n="bl.todo">Later</span><h3 data-i18n="bl.st.test">Prototype and tests</h3><p data-i18n="bl.st.testP">Integration and measurements.</p></li>
+    </ol>
+  </section>
+
 </main><footer class="case-footer container"><span data-i18n="bl.footer">Laser bird deterrent · Personal project in development</span><span data-i18n="dc.footer.date">December 2026</span></footer>
-<script src="../assets/js/i18n.js?v=20261221d"></script>
-<script src="viewer.js?v=20261221a"></script>
-<script src="bird-laser.js?v=20261221a"></script>
+<script src="../assets/js/i18n.js?v=20261221e"></script>
+<script src="viewer.js?v=20261221b"></script>
+<script src="bird-laser.js?v=20261221b"></script>
 </body></html>
